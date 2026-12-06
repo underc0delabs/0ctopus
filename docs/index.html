@@ -16,11 +16,14 @@
   <nav>
     <a href="#como">Cómo funciona</a>
     <a href="#instalar">Instalación</a>
-    <a href="#pasos">Primeros pasos</a>
     <a href="#ejemplos">Ejemplos</a>
+    <a href="#walkthrough">Paso a paso</a>
     <a href="#agentes">Agentes</a>
     <a href="#herramientas">Herramientas</a>
+    <a href="#comandos">Comandos</a>
+    <a href="#autorizacion">Autorización</a>
     <a href="#reportes">Reportes</a>
+    <a href="#extender">Extender</a>
     <a href="#faq">FAQ</a>
   </nav>
 </div></header>
@@ -143,23 +146,92 @@ cd 0ctopus</pre></div>
 
 <!-- EJEMPLOS -->
 <section id="ejemplos"><div class="wrap">
-  <h2><span class="no">04</span> Ejemplos de prompts</h2>
-  <p class="sub">Copiá, adaptá y pedí. No hace falta saber términos técnicos.</p>
+  <h2><span class="no">04</span> Ejemplos por caso de uso</h2>
+  <p class="sub">Para cada caso: el <b>prompt</b> que escribís, <b>qué hace Claude</b> por detrás y un
+  <b>ejemplo de hallazgos</b>. No hace falta saber términos técnicos: pedilo como a una persona.</p>
+
+  <h3>🌐 Auditoría de una web</h3>
+  <div class="chat"><b>VOS →</b> Auditá la seguridad de mi web https://miempresa.com (tengo autorización).</div>
+  <p style="color:var(--muted);font-size:13.5px"><b>Qué hace:</b> fingerprint (tecnologías + WAF) →
+  cabeceras y TLS → crawling y fuzzing → escaneo de plantillas (nuclei) → agentes OWASP y de
+  vulnerabilidad específicos → consolida.</p>
+  <table>
+    <thead><tr><th>Herramientas que corre</th><th>Ejemplo de hallazgos</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">whatweb · httpx · wafw00f · testssl · nuclei · ffuf · nikto</td>
+          <td>Falta HSTS/CSP <span class="badge b-media">Media</span> · cookie sin HttpOnly
+          <span class="badge b-baja">Baja</span> · versión de servidor expuesta <span class="badge b-info">Info</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>🛒 CMS / tienda</h3>
+  <div class="chat"><b>VOS →</b> Revisá mi tienda hecha en WordPress: https://mitienda.com</div>
+  <p style="color:var(--muted);font-size:13.5px"><b>Qué hace:</b> detecta el CMS y delega en el
+  agente específico (<code>agente-wordpress</code>), que enumera núcleo, plugins y temas vulnerables.</p>
+  <table><thead><tr><th>Herramientas</th><th>Ejemplo de hallazgos</th></tr></thead>
+    <tbody><tr><td class="mono">wpscan · cmseek · nuclei</td>
+      <td>Plugin con CVE conocida <span class="badge b-alta">Alta</span> · enumeración de usuarios por
+      <code>wp-json</code> <span class="badge b-media">Media</span></td></tr></tbody></table>
+
+  <h3>🖥️ Servidor (puertos, servicios, versiones, CVE)</h3>
+  <div class="chat"><b>VOS →</b> Escaneá este servidor: puertos, servicios, versiones y CVE. IP 203.0.113.10 (es mío).</div>
+  <table><thead><tr><th>Herramientas</th><th>Ejemplo de hallazgos</th></tr></thead>
+    <tbody><tr><td class="mono">nmap -sV · naabu · searchsploit · nuclei</td>
+      <td>SSH con cifrados débiles <span class="badge b-media">Media</span> · servicio con CVE
+      explotable <span class="badge b-alta">Alta</span> · puerto de BBDD expuesto
+      <span class="badge b-alta">Alta</span></td></tr></tbody></table>
+
+  <h3>🏠 Red local (LAN)</h3>
+  <div class="chat"><b>VOS →</b> Chequeá la seguridad de mi red local y los dispositivos conectados.</div>
+  <table><thead><tr><th>Herramientas</th><th>Ejemplo de hallazgos</th></tr></thead>
+    <tbody><tr><td class="mono">arp-scan · lan-discovery · nmap · enum4linux-ng · nuclei</td>
+      <td>Impresora/cámara con panel por defecto <span class="badge b-media">Media</span> · recurso SMB
+      accesible sin auth <span class="badge b-alta">Alta</span></td></tr></tbody></table>
+
+  <h3>☁️ Nube / 📦 Código</h3>
   <div class="grid2">
-    <div class="card"><h4>🌐 Web</h4><div class="chat">Auditá la seguridad de mi web https://miempresa.com (tengo permiso).</div></div>
-    <div class="card"><h4>🛒 CMS / tienda</h4><div class="chat">Revisá mi tienda hecha en WordPress / Shopify / PrestaShop.</div></div>
-    <div class="card"><h4>🖥️ Servidor</h4><div class="chat">Escaneá este servidor: puertos, servicios, versiones y CVE. IP 203.0.113.10 (es mío).</div></div>
-    <div class="card"><h4>🏠 Red local</h4><div class="chat">Chequeá la seguridad de mi red local y los dispositivos conectados.</div></div>
-    <div class="card"><h4>☁️ Nube</h4><div class="chat">Revisá la postura de seguridad de mi cuenta de AWS (te paso credenciales de solo lectura).</div></div>
-    <div class="card"><h4>📦 Código</h4><div class="chat">Analizá las dependencias y busca secretos filtrados en este repositorio.</div></div>
-    <div class="card"><h4>🧰 Entorno</h4><div class="chat">Instalá / actualizá todas las herramientas de seguridad.</div></div>
-    <div class="card"><h4>🧭 Completa</h4><div class="chat">Hacé una auditoría completa de underc0de.org y dejame un informe.</div></div>
+    <div class="card"><h4>☁️ Nube</h4><div class="chat">Revisá la postura de mi cuenta de AWS (credenciales de solo lectura).</div>
+      <span style="color:var(--muted);font-size:12.5px">prowler · scoutsuite · s3scanner → IAM excesivo, buckets públicos, logging apagado</span></div>
+    <div class="card"><h4>📦 Código</h4><div class="chat">Analizá dependencias y buscá secretos en este repositorio.</div>
+      <span style="color:var(--muted);font-size:12.5px">trivy · grype · semgrep · gitleaks → CVE en dependencias, secretos en el historial</span></div>
   </div>
+</div></section>
+
+<!-- WALKTHROUGH -->
+<section id="walkthrough"><div class="wrap">
+  <h2><span class="no">05</span> Una auditoría, paso a paso</h2>
+  <p class="sub">Así se ve una conversación real con Claude, de principio a fin.</p>
+
+  <div class="step"><div class="num">1</div><div class="b"><h4>Pedís la auditoría</h4>
+    <div class="chat"><b>VOS →</b> Quiero auditar la seguridad de https://miempresa.com. Es mía, tengo autorización.</div></div></div>
+
+  <div class="step"><div class="num">2</div><div class="b"><h4>Claude confirma alcance y pregunta</h4>
+    <div class="chat" style="border-color:var(--verde);background:color-mix(in srgb,var(--verde) 8%,transparent)"><b style="color:var(--verde)">CLAUDE →</b> Perfecto. ¿Querés solo análisis no intrusivo o también pruebas más profundas (requieren tu OK)? ¿Incluyo el servidor además de la web?</div>
+    <div class="chat"><b>VOS →</b> No intrusivo por ahora. Solo la web.</div></div></div>
+
+  <div class="step"><div class="num">3</div><div class="b"><h4>Planifica y delega en el equipo web</h4>
+    <div class="term"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>claude — trabajando</span></div>
+<pre><span class="out">[centinela-alcance]</span> objetivo autorizado ✓
+<span class="out">[agente-lider-web]</span> arma el equipo:
+  → agente-tecnologias, agente-waf        <span class="cmt"># fingerprint</span>
+  → agente-cabeceras-http, agente-tls-ssl <span class="cmt"># configuración</span>
+  → agente-crawling-directorios, agente-fuzzing-web
+  → agente-escaneo-plantillas (nuclei), agente-owasp-a05-misconfiguracion
+<span class="prompt">$</span> whatweb https://miempresa.com
+<span class="prompt">$</span> testssl.sh miempresa.com
+<span class="prompt">$</span> nuclei -u https://miempresa.com</pre></div></div></div>
+
+  <div class="step"><div class="num">4</div><div class="b"><h4>Consolida y te resume</h4>
+    <div class="chat" style="border-color:var(--verde);background:color-mix(in srgb,var(--verde) 8%,transparent)"><b style="color:var(--verde)">CLAUDE →</b> Listo. Riesgo global: <b>Medio</b>. 4 hallazgos (1 alto, 2 medios, 1 bajo). Abrí <code>output/index.html</code> para el detalle. Lo más urgente: un servicio de base de datos quedó accesible desde Internet.</div></div></div>
+
+  <div class="step"><div class="num">5</div><div class="b"><h4>Abrís el informe</h4>
+    Panel con métricas, hallazgos por severidad y recomendaciones en <code>output/index.html</code>.
+    Todo queda registrado en <code>auditorias/miempresa-2026-01/</code>.</div></div>
 </div></section>
 
 <!-- AGENTES -->
 <section id="agentes"><div class="wrap">
-  <h2><span class="no">05</span> 118 agentes que colaboran</h2>
+  <h2><span class="no">06</span> 118 agentes que colaboran</h2>
   <p class="sub">Un orquestador reparte el trabajo entre líderes de equipo, y cada líder coordina a
   sus especialistas. Distribución por dominio:</p>
 
@@ -195,7 +267,7 @@ cd 0ctopus</pre></div>
 
 <!-- HERRAMIENTAS -->
 <section id="herramientas"><div class="wrap">
-  <h2><span class="no">06</span> 295 herramientas de seguridad</h2>
+  <h2><span class="no">07</span> 295 herramientas de seguridad</h2>
   <p class="sub">Dos capas: <b>propias</b> (en Python) y <b>externas</b> estilo Kali (nmap, nuclei,
   sqlmap, metasploit, aircrack-ng, volatility, radare2, impacket…). No se guardan en el repo: se
   instalan y actualizan solas, siempre a la última versión.</p>
@@ -237,9 +309,60 @@ cd 0ctopus</pre></div>
   <i>"escaneá con nmap y nuclei"</i> o <i>"instalá las que falten"</i>. Claude las invoca por vos.</p>
 </div></section>
 
+<!-- COMANDOS -->
+<section id="comandos"><div class="wrap">
+  <h2><span class="no">08</span> Referencia de comandos (opcional)</h2>
+  <p class="sub">No los necesitás: <b>es lo que Claude ejecuta por vos</b>. Se documentan para quien
+  quiera correr algo puntual a mano. Siempre desde la raíz del proyecto.</p>
+  <table>
+    <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">python 0ctopus.py start</td><td>Guía de inicio paso a paso</td></tr>
+      <tr><td class="mono">python 0ctopus.py --version</td><td>Muestra la versión</td></tr>
+      <tr><td class="mono">python 0ctopus.py herramientas</td><td>Estado de las herramientas externas</td></tr>
+      <tr><td class="mono">python 0ctopus.py actualizar</td><td>Actualiza repo + deps + herramientas</td></tr>
+      <tr><td class="mono">scan-ports --host &lt;h&gt;</td><td>Escaneo de puertos/servicios</td></tr>
+      <tr><td class="mono">lan-discovery · service-banner · arp-scan</td><td>Red local</td></tr>
+      <tr><td class="mono">dns-recon · enum-subdomains · whois · geoip · wayback-urls</td><td>Reconocimiento</td></tr>
+      <tr><td class="mono">header-analyzer · dirb · find-admin · vuln-check</td><td>Web</td></tr>
+      <tr><td class="mono">cors-check · csp-cookies · open-redirect · clickjacking · subdomain-takeover</td><td>Web (vulns)</td></tr>
+      <tr><td class="mono">hash-identify · wifi-scan/handshake/crack</td><td>Cripto · Wireless</td></tr>
+      <tr><td class="mono">report-build &lt;json&gt; · rebuild-index</td><td>Reportes</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:13px">Lista completa y opciones en
+  <a href="https://github.com/underc0delabs/0ctopus/blob/main/docs/tools.md">tools.md</a>.</p>
+</div></section>
+
+<!-- AUTORIZACION -->
+<section id="autorizacion"><div class="wrap">
+  <h2><span class="no">09</span> Autorización y alcance</h2>
+  <p class="sub">0ctopus trabaja <b>solo sobre objetivos autorizados</b>. Un agente centinela valida el
+  permiso antes de cualquier acción activa. Para dejarlo documentado, cada auditoría tiene su alcance.</p>
+  <div class="grid2">
+    <div class="card"><h4>✅ Podés auditar</h4>Tus propios sistemas (web, servidor, red) · sistemas de
+      un cliente con <b>permiso por escrito</b>.</div>
+    <div class="card"><h4>⛔ No podés</h4>Sistemas de terceros sin autorización. Ante la duda, no lo hagas.
+      El mal uso es responsabilidad de quien opera la herramienta.</div>
+  </div>
+  <h3>Ejemplo: definir el alcance (por prompt)</h3>
+  <div class="chat"><b>VOS →</b> Empecemos una auditoría para «Cliente X». Creá la carpeta y ayudame a definir el alcance.</div>
+  <p style="color:var(--muted);font-size:13.5px">Claude crea <code>auditorias/cliente-x/</code> y completás el <code>ALCANCE.md</code>:</p>
+  <div class="term"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>auditorias/cliente-x/ALCANCE.md</span></div>
+<pre><span class="cmt"># Objetivos autorizados</span>
+- miempresa.com, *.miempresa.com
+- 203.0.113.0/24
+<span class="cmt"># Exclusiones</span>: pagos.miempresa.com
+<span class="cmt"># Ventana</span>: 2026-01-10 a 2026-01-20, 20:00–06:00
+<span class="cmt"># Técnicas</span>: [x] pasivo  [x] activo no intrusivo  [ ] intrusivo
+<span class="cmt"># Autoriza</span>: Juan Pérez (CTO) — firma/fecha</pre></div>
+  <div class="warn"><b>⚠</b> Las técnicas intrusivas (fuerza bruta, cracking, explotación) requieren
+  <b>permiso expreso</b> marcado en el alcance.</div>
+</div></section>
+
 <!-- REPORTES -->
 <section id="reportes"><div class="wrap">
-  <h2><span class="no">07</span> Reportes profesionales</h2>
+  <h2><span class="no">10</span> Reportes profesionales</h2>
   <p class="sub">Cada auditoría genera un informe HTML con la estética de Underc0de: panel con
   métricas, hallazgos priorizados por severidad y recomendaciones. Vive en
   <code>output/index.html</code>.</p>
@@ -262,8 +385,30 @@ cd 0ctopus</pre></div>
 </div></section>
 
 <!-- ARQUITECTURA -->
+<section id="extender"><div class="wrap">
+  <h2><span class="no">11</span> Extender el framework</h2>
+  <p class="sub">0ctopus crece fácil: podés sumar agentes, skills (metodologías) y herramientas.</p>
+  <div class="grid2">
+    <div class="card"><h4>🤖 Agregar un agente</h4>Copiás la plantilla a <code>.claude/agents/</code>,
+      le ponés rol, alcance, herramientas y skill. Guía:
+      <a href="https://github.com/underc0delabs/0ctopus/blob/main/marco/AGREGAR-AGENTES.md">AGREGAR-AGENTES.md</a>.</div>
+    <div class="card"><h4>📚 Agregar una skill</h4>Una carpeta con <code>SKILL.md</code> que documenta la
+      metodología. Guía:
+      <a href="https://github.com/underc0delabs/0ctopus/blob/main/marco/AGREGAR-HABILIDADES.md">AGREGAR-HABILIDADES.md</a>.</div>
+    <div class="card"><h4>🧰 Agregar una herramienta externa</h4>Una entrada en el manifiesto
+      <code>tools/mantenimiento/herramientas.py</code> (binario, versión, cómo instalarla) y el
+      actualizador la gestiona.</div>
+    <div class="card"><h4>🐍 Agregar una tool propia</h4>Un módulo en <code>tools/&lt;categoría&gt;/</code>
+      con un comando y su reporte de marca. Se registra en la CLI y el menú.</div>
+  </div>
+  <p style="color:var(--muted);font-size:13px">Todo documentado en
+  <a href="https://github.com/underc0delabs/0ctopus/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> y
+  <a href="https://github.com/underc0delabs/0ctopus/tree/main/marco">marco/</a>.</p>
+</div></section>
+
+<!-- ARQUITECTURA -->
 <section id="arquitectura"><div class="wrap">
-  <h2><span class="no">08</span> Arquitectura</h2>
+  <h2><span class="no">12</span> Arquitectura</h2>
   <p class="sub">El motor (0ctopus.py + herramientas) lo ejecuta Claude por detrás. Vos solo ves los prompts y el informe.</p>
 
   <div class="imgframe"><img src="assets/architecture.svg" alt="Arquitectura de 0ctopus">
@@ -285,7 +430,7 @@ cd 0ctopus</pre></div>
 
 <!-- FAQ -->
 <section id="faq"><div class="wrap">
-  <h2><span class="no">09</span> Preguntas frecuentes</h2>
+  <h2><span class="no">13</span> Preguntas frecuentes</h2>
   <details><summary>¿Necesito saber usar la terminal?</summary><p>No. Salvo traer el proyecto una
   vez, todo se maneja por prompts: hasta la instalación de herramientas se la pedís a Claude.</p></details>
   <details><summary>¿Sobre qué puedo usarlo?</summary><p>Solo sobre lo que es tuyo o tenés permiso
@@ -296,6 +441,23 @@ cd 0ctopus</pre></div>
   panel con todos los hallazgos, por severidad, con recomendaciones.</p></details>
   <details><summary>¿Puedo usar los comandos a mano igual?</summary><p>Sí, el CLI existe
   (<code>python 0ctopus.py ...</code>), pero es opcional: es lo que Claude ejecuta por vos.</p></details>
+  <details><summary>¿Cuánto tarda una auditoría?</summary><p>Depende del alcance: un chequeo web no
+  intrusivo son minutos; una auditoría completa con escaneos profundos puede llevar más. Claude te
+  avisa el progreso.</p></details>
+  <details><summary>¿Necesito instalar las 295 herramientas?</summary><p>No. Se instalan las que haya
+  (según tu sistema) y los agentes usan las disponibles; si falta una para una tarea, te lo dice y
+  la podés instalar pidiéndoselo a Claude.</p></details>
+  <details><summary>¿Funciona en Windows, Linux y macOS?</summary><p>Sí. Algunas herramientas externas
+  tienen mejor cobertura en Linux/macOS; en Windows conviene tener <code>scoop</code> o <code>choco</code>
+  para maximizar la instalación.</p></details>
+  <details><summary>Problema: «python no se reconoce»</summary><p>Instalá Python 3.10+ y reabrí la
+  terminal (en Windows marcá «Add Python to PATH»; a veces el comando es <code>py</code>).</p></details>
+  <details><summary>Problema: en Windows «no se pueden ejecutar scripts»</summary><p>Corré una vez en
+  PowerShell: <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</p></details>
+  <details><summary>¿Se puede usar sin Claude?</summary><p>Sí, por la CLI (<code>python 0ctopus.py</code>),
+  pero el modo recomendado y completo es por prompts con Claude.</p></details>
+  <details><summary>¿Dónde está la guía para principiantes?</summary><p>Acá:
+  <a href="inicio-rapido.html">Inicio rápido</a>.</p></details>
 </div></section>
 
 <footer><div class="wrap">

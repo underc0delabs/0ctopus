@@ -117,6 +117,36 @@ Le pedís lo que querés auditar, en palabras. El orquestador te guía — **no 
 El orquestador: **pregunta** el tipo de objetivo y el permiso → **deriva** al equipo correcto →
 los agentes **colaboran** → **consolida** el informe en `output/index.html`.
 
+### 🎬 Ejemplo completo (conversación real)
+
+```text
+👤 VOS     → Quiero auditar la seguridad de https://miempresa.com. Es mía, tengo autorización.
+🧠 CLAUDE  → ¿Solo análisis no intrusivo o también pruebas profundas (requieren tu OK)?
+             ¿Incluyo el servidor además de la web?
+👤 VOS     → No intrusivo por ahora. Solo la web.
+🧠 CLAUDE  → [centinela-alcance] objetivo autorizado ✓
+             [agente-lider-web] fingerprint → cabeceras/TLS → crawling/fuzzing → nuclei → OWASP
+             $ whatweb https://miempresa.com
+             $ testssl.sh miempresa.com
+             $ nuclei -u https://miempresa.com
+🧠 CLAUDE  → Listo. Riesgo global: MEDIO. 4 hallazgos (1 alto, 2 medios, 1 bajo).
+             Lo más urgente: una base de datos quedó accesible desde Internet.
+             Abrí output/index.html para el detalle.
+```
+
+### 🧪 Qué hace Claude por cada caso
+
+| Pedís… | Herramientas que corre | Ejemplo de hallazgos |
+|--------|------------------------|----------------------|
+| **Web** | whatweb · httpx · wafw00f · testssl · nuclei · ffuf · nikto | Falta HSTS/CSP · cookie insegura · versión expuesta |
+| **CMS (WordPress…)** | wpscan · cmseek · nuclei | Plugin con CVE · enumeración de usuarios |
+| **Servidor** | nmap -sV · naabu · searchsploit · nuclei | SSH débil · CVE explotable · BBDD expuesta |
+| **Red local (LAN)** | arp-scan · lan-discovery · nmap · enum4linux-ng | Dispositivo con panel por defecto · SMB sin auth |
+| **Nube** | prowler · scoutsuite · s3scanner | IAM excesivo · bucket público · logging apagado |
+| **Código** | trivy · grype · semgrep · gitleaks | CVE en dependencias · secretos en el historial |
+
+> 📘 Versión visual y ampliada de todo esto en la **[web de documentación](https://underc0delabs.github.io/0ctopus/)**.
+
 ---
 
 ## 🤖 118 agentes que trabajan en equipo
@@ -214,6 +244,83 @@ Toda la auditoría queda trazable en `auditorias/<nombre>/` (alcance, hallazgos,
 | 🧰 [Herramientas](marco/HERRAMIENTAS.md) | Arsenal propio + externo |
 | 📄 [CLAUDE.md](CLAUDE.md) | Guía para Claude |
 | 🤝 [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo extender el framework |
+
+---
+
+## 📖 Referencia detallada
+
+<details>
+<summary><b>🤖 Catálogo de agentes (118)</b></summary>
+
+- **Coordinación (8):** `orquestador-auditoria`, `centinela-alcance`, líderes `agente-lider-recon/red/web/infra`, `agente-priorizacion-hallazgos`, `agente-reporte` (+ `agente-entorno`).
+- **Reconocimiento (7):** DNS, subdominios, WHOIS, wayback, geoip, OSINT, postura de email.
+- **Red / LAN (12):** escaneo de puertos, nmap, descubrimiento de hosts, LAN discovery, servicios, SMB, SNMP, captura de paquetes, segmentación, vulns de LAN, auditoría de servidor, CVE.
+- **Web (71):** base (tecnologías, WAF, cabeceras, TLS, crawling, fuzzing, paneles, plantillas), **OWASP A01–A10**, inyección (SQL/NoSQL/cmd/LDAP/XPath/SSTI/XXE/CRLF…), XSS y cliente, auth/acceso (IDOR, JWT, OAuth, SAML, MFA…), exposición/API/GraphQL, y **CMS** (WordPress, Joomla, Drupal, Magento, PrestaShop, Shopify, Salesforce).
+- **Config / Nube / Código (14):** hardening SSH/SO, config de servidor, BBDD, postura cloud, buckets, Kubernetes, Docker, IaC, dependencias, SAST, SBOM, secretos.
+- **Cripto (3) · Wireless (2).**
+
+Catálogo completo: [`.claude/agents/README.md`](.claude/agents/README.md).
+</details>
+
+<details>
+<summary><b>⌨️ Referencia de comandos (CLI — opcional)</b></summary>
+
+> No los necesitás: es lo que Claude ejecuta por vos. Desde la raíz del proyecto.
+
+```bash
+python 0ctopus.py start            # guía de inicio
+python 0ctopus.py --version        # versión
+python 0ctopus.py herramientas     # estado del arsenal
+python 0ctopus.py actualizar       # repo + deps + herramientas
+python 0ctopus.py scan-ports --host ejemplo.org
+python 0ctopus.py dns-recon ejemplo.org
+python 0ctopus.py header-analyzer https://ejemplo.org
+python 0ctopus.py cors-check https://ejemplo.org
+python 0ctopus.py lan-discovery
+python 0ctopus.py report-build auditorias/<n>/reporte/consolidado.json
+```
+Lista completa en [`docs/tools.md`](docs/tools.md).
+</details>
+
+<details>
+<summary><b>🔒 Autorización y alcance</b></summary>
+
+0ctopus trabaja **solo sobre objetivos autorizados**; un agente centinela valida el permiso antes de
+actuar. Cada auditoría define su alcance (por prompt: *«empecemos una auditoría para X»*):
+
+```text
+# auditorias/cliente-x/ALCANCE.md
+Objetivos: miempresa.com, *.miempresa.com, 203.0.113.0/24
+Exclusiones: pagos.miempresa.com
+Ventana: 2026-01-10 a 2026-01-20, 20:00–06:00
+Técnicas: [x] pasivo  [x] activo no intrusivo  [ ] intrusivo
+Autoriza: Juan Pérez (CTO)
+```
+Las técnicas intrusivas requieren **permiso expreso**. Detalle: [`marco/AUTORIZACION.md`](marco/AUTORIZACION.md).
+</details>
+
+<details>
+<summary><b>🧩 Cómo extender (agentes, skills, herramientas)</b></summary>
+
+- **Agente:** copiá la plantilla a `.claude/agents/` → [`marco/AGREGAR-AGENTES.md`](marco/AGREGAR-AGENTES.md).
+- **Skill:** carpeta con `SKILL.md` → [`marco/AGREGAR-HABILIDADES.md`](marco/AGREGAR-HABILIDADES.md).
+- **Herramienta externa:** una entrada en [`tools/mantenimiento/herramientas.py`](tools/mantenimiento/herramientas.py).
+- **Tool propia:** módulo en `tools/<categoría>/` + registro en la CLI.
+
+Ver [`CONTRIBUTING.md`](CONTRIBUTING.md) y [`marco/`](marco/README.md).
+</details>
+
+<details>
+<summary><b>❓ FAQ y problemas comunes</b></summary>
+
+- **¿Necesito la terminal?** Solo para traer el proyecto una vez; después, todo por prompts.
+- **¿Sobre qué puedo usarlo?** Solo lo tuyo o con permiso por escrito.
+- **¿Falta una herramienta?** Pedile a Claude «instalá las que falten».
+- **`python` no se reconoce:** instalá Python 3.10+ y reabrí la terminal (en Windows, «Add Python to PATH»; a veces es `py`).
+- **Windows «no se pueden ejecutar scripts»:** `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **¿Dónde veo resultados?** En `output/index.html`.
+- **Guía para principiantes:** [`docs/INICIO-RAPIDO.md`](docs/INICIO-RAPIDO.md).
+</details>
 
 ---
 
