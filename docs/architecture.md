@@ -14,8 +14,8 @@
 │   ├── reconocimiento/ · redes/ · web/ · wireless/ · cripto/
 │   └── mantenimiento/    # Actualizador + manifiesto de herramientas externas
 ├── .claude/
-│   ├── agents/           # Orquestador + líderes + 118 agentes + catálogo
-│   └── skills/           # 14 skills de dominio
+│   ├── agents/           # Orquestador + líderes + 119 agentes + catálogo
+│   └── skills/           # 15 skills de dominio
 ├── marco/                # Documentación del framework
 ├── auditorias/           # Trazabilidad por auditoría (versionada)
 ├── scripts/              # Instaladores

@@ -18,9 +18,9 @@ Colaboración: [`TRABAJO-EN-EQUIPO.md`](TRABAJO-EN-EQUIPO.md).
 | **7 · Wireless** | — | wifi, wifi-pmkid |
 | **8 · Triage / Reporte** | — | priorizacion-hallazgos, reporte |
 
-**Total: 118 agentes.**
+**Total: 119 agentes.**
 
-## Habilidades (14)
+## Habilidades (15)
 
 | Skill | Dominio |
 |-------|---------|

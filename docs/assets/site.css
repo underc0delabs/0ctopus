@@ -131,3 +131,30 @@ details p{color:var(--text);margin-top:0}
 footer{padding:40px 0;text-align:center;color:var(--muted);font-family:var(--f-mono);font-size:12px}
 footer b{color:var(--celeste)}
 @media(max-width:780px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.bar{grid-template-columns:110px 1fr 40px}.nav nav{display:none}}
+
+/* ===== Interactividad ===== */
+.nav nav a.active{color:var(--celeste);background:color-mix(in srgb,var(--celeste) 14%,transparent)}
+.card{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--celeste) 40%,transparent);box-shadow:var(--glow-soft)}
+.chat{cursor:pointer}
+.chat::after{content:"⧉ copiar";position:absolute;top:8px;right:12px;font-family:var(--f-mono);font-size:10px;
+  color:var(--muted);opacity:0;transition:opacity .15s}
+.chat{position:relative}
+.chat:hover::after{opacity:.8}
+.chat.copiado::after{content:"✓ copiado";color:var(--verde);opacity:1}
+/* tooltips genéricos */
+[data-tip]{position:relative;cursor:help;border-bottom:1px dotted var(--muted)}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);
+  background:var(--azul);color:#fff;font-size:12px;font-weight:400;line-height:1.4;width:max-content;max-width:240px;
+  padding:8px 11px;border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:50;border:1px solid var(--celeste)}
+/* botón subir */
+.to-top{position:fixed;right:20px;bottom:20px;z-index:40;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--celeste);background:color-mix(in srgb,var(--azul) 85%,transparent);color:var(--celeste);
+  font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:var(--glow-soft)}
+.to-top.show{display:flex}
+.to-top:hover{box-shadow:var(--glow)}
+/* barra de progreso de lectura */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--celeste),var(--rosa))}
+/* aparición al hacer scroll */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.vis{opacity:1;transform:none}

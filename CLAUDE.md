@@ -23,8 +23,8 @@ tools/                herramientas propias por tipo de testing
   reconocimiento/ · redes/ · web/ · wireless/ · cripto/
   mantenimiento/      actualizador + manifiesto de herramientas externas
   report.py           motor de reportes de marca (compartido)
-.claude/agents/       orquestador + líderes + 118 agentes
-.claude/skills/       14 habilidades por dominio
+.claude/agents/       orquestador + líderes + 119 agentes
+.claude/skills/       15 habilidades por dominio
 marco/                documentación del framework
 auditorias/           trazabilidad por auditoría (versionada)
 output/               HTML de marca + dashboard (ignorado por git)
@@ -62,7 +62,7 @@ Cada herramienta genera su HTML con el estilo de Underc0de en `output/reports/`,
 - **Orquestador**: `orquestador-auditoria` — verifica alcance, planifica y delega.
 - **Líderes de equipo**: `agente-lider-recon`, `agente-lider-red`, `agente-lider-web`,
   `agente-lider-infra` — coordinan a su escuadrón y consolidan (ver [`marco/TRABAJO-EN-EQUIPO.md`](marco/TRABAJO-EN-EQUIPO.md)).
-- **Especialistas**: 118 en total por dominio (recon, red/LAN, web — OWASP Top 10 + 50 vulns —,
+- **Especialistas**: 119 en total por dominio (recon, red/LAN, web — OWASP Top 10 + 50 vulns —,
   CMS, config/nube, dependencias, cripto, wireless). Catálogo: [`.claude/agents/README.md`](.claude/agents/README.md).
 - **Triage/Reporte**: `agente-priorizacion-hallazgos` → `agente-reporte`.
 - **Skills** (`.claude/skills/`): metodología por dominio (14).

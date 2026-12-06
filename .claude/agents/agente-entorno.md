@@ -30,7 +30,7 @@ y le explicás el resultado en lenguaje claro.
   pueden pedir permisos de administrador. Si una falla por permisos o por falta de un gestor,
   informalo y seguí con las demás (el actualizador ya es tolerante a fallos).
 - **Sin conexión o sin un gestor:** reportá qué no se pudo y cómo resolverlo, sin inventar.
-- **Herramientas externas:** el manifiesto está en `tools/mantenimiento/herramientas.py` (295
+- **Herramientas externas:** el manifiesto está en `tools/mantenimiento/herramientas.py` (404
   herramientas). No reimplementes nada; solo instalás/actualizás/verificás.
 
 ## Flujo típico (primera vez)

@@ -16,7 +16,7 @@ en [`../marco/`](../marco/).
 - **Especialistas** — por dominio (ver catálogo en [`../.claude/agents/README.md`](../.claude/agents/README.md)).
 - **Triage y reporte** — `agente-priorizacion-hallazgos` y `agente-reporte`: priorizan y consolidan en `output/`.
 
-**118 agentes** y **14 skills** en total.
+**119 agentes** y **15 skills** en total.
 
 ## Dominios cubiertos
 
@@ -29,7 +29,7 @@ secretos) · Criptografía/Credenciales · Wireless (WiFi).
 
 ## Skills
 
-En `.claude/skills/` hay 14 skills de metodología: `autorizacion-alcance`, `reconocimiento`, `osint`,
+En `.claude/skills/` hay 15 skills de metodología: `autorizacion-alcance`, `reconocimiento`, `osint`,
 `descubrimiento-red`, `auditoria-web`, `owasp-top10`, `auditoria-cms`, `tls-cripto`,
 `hardening-configuracion`, `cloud-contenedores`, `analisis-dependencias`, `auditoria-wifi`,
 `priorizacion-cvss`, `reportes`.

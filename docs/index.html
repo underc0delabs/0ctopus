@@ -37,8 +37,8 @@
   entrega un informe profesional. <b>No necesitás escribir comandos.</b></p>
   <div>
     <span class="pill">100% por prompts</span>
-    <span class="pill">118 agentes</span>
-    <span class="pill">295 herramientas</span>
+    <span class="pill">119 agentes</span>
+    <span class="pill">404 herramientas</span>
     <span class="pill">OWASP Top 10 + 50 vulns</span>
     <span class="pill">Solo objetivos autorizados</span>
   </div>
@@ -48,9 +48,9 @@
   </div>
 
   <div class="stats">
-    <div class="stat"><div class="n">118</div><div class="l">Agentes especializados</div></div>
+    <div class="stat"><div class="n">119</div><div class="l">Agentes especializados</div></div>
     <div class="stat"><div class="n">14</div><div class="l">Skills de metodología</div></div>
-    <div class="stat"><div class="n">295</div><div class="l">Herramientas (propias + externas)</div></div>
+    <div class="stat"><div class="n">404</div><div class="l">Herramientas (propias + externas)</div></div>
     <div class="stat"><div class="n">60+</div><div class="l">Vulnerabilidades web cubiertas</div></div>
   </div>
 
@@ -59,7 +59,7 @@
     <div style="text-align:left">
       <div style="font-family:var(--f-display);font-size:46px;line-height:1;color:var(--blanco)">Underc<span style="color:var(--celeste);text-shadow:var(--glow)">0</span>de</div>
       <div style="font-family:var(--f-mono);font-size:15px;letter-spacing:4px;color:var(--celeste);margin:8px 0 6px">0CTOPUS · SECURITY TOOLKIT</div>
-      <div style="font-family:var(--f-mono);font-size:12px;color:var(--muted)">118 agentes · 295 herramientas · auditorías con Claude</div>
+      <div style="font-family:var(--f-mono);font-size:12px;color:var(--muted)">119 agentes · 404 herramientas · auditorías con Claude</div>
     </div>
   </div>
 </div></section>
@@ -85,7 +85,7 @@
       <i>"auditá mi sitio web"</i>. Él se encarga del resto.</div>
     <div class="card"><h4>🤝 Trabajo en equipo</h4>Los agentes colaboran: para una web, todo el
       escuadrón web trabaja junto (fingerprint, TLS, OWASP, CMS…).</div>
-    <div class="card"><h4>🧰 Arsenal al día</h4>295 herramientas (nmap, nuclei, sqlmap, metasploit,
+    <div class="card"><h4>🧰 Arsenal al día</h4>404 herramientas (nmap, nuclei, sqlmap, metasploit,
       aircrack-ng, volatility…) que se instalan y actualizan solas.</div>
     <div class="card"><h4>🔒 Con autorización</h4>Solo trabaja sobre objetivos tuyos o con permiso.
       El agente centinela lo verifica antes de tocar nada.</div>
@@ -159,8 +159,8 @@ cd 0ctopus</pre></div>
     <thead><tr><th>Herramientas que corre</th><th>Ejemplo de hallazgos</th></tr></thead>
     <tbody>
       <tr><td class="mono">whatweb · httpx · wafw00f · testssl · nuclei · ffuf · nikto</td>
-          <td>Falta HSTS/CSP <span class="badge b-media">Media</span> · cookie sin HttpOnly
-          <span class="badge b-baja">Baja</span> · versión de servidor expuesta <span class="badge b-info">Info</span></td></tr>
+          <td>Falta HSTS/CSP <span class="badge b-media" data-tip="Riesgo medio: planificar corrección">Media</span> · cookie sin HttpOnly
+          <span class="badge b-baja" data-tip="Riesgo bajo: buena práctica">Baja</span> · versión de servidor expuesta <span class="badge b-info">Info</span></td></tr>
     </tbody>
   </table>
 
@@ -170,23 +170,23 @@ cd 0ctopus</pre></div>
   agente específico (<code>agente-wordpress</code>), que enumera núcleo, plugins y temas vulnerables.</p>
   <table><thead><tr><th>Herramientas</th><th>Ejemplo de hallazgos</th></tr></thead>
     <tbody><tr><td class="mono">wpscan · cmseek · nuclei</td>
-      <td>Plugin con CVE conocida <span class="badge b-alta">Alta</span> · enumeración de usuarios por
-      <code>wp-json</code> <span class="badge b-media">Media</span></td></tr></tbody></table>
+      <td>Plugin con CVE conocida <span class="badge b-alta" data-tip="Riesgo alto: atención prioritaria">Alta</span> · enumeración de usuarios por
+      <code>wp-json</code> <span class="badge b-media" data-tip="Riesgo medio: planificar corrección">Media</span></td></tr></tbody></table>
 
   <h3>🖥️ Servidor (puertos, servicios, versiones, CVE)</h3>
   <div class="chat"><b>VOS →</b> Escaneá este servidor: puertos, servicios, versiones y CVE. IP 203.0.113.10 (es mío).</div>
   <table><thead><tr><th>Herramientas</th><th>Ejemplo de hallazgos</th></tr></thead>
     <tbody><tr><td class="mono">nmap -sV · naabu · searchsploit · nuclei</td>
-      <td>SSH con cifrados débiles <span class="badge b-media">Media</span> · servicio con CVE
-      explotable <span class="badge b-alta">Alta</span> · puerto de BBDD expuesto
-      <span class="badge b-alta">Alta</span></td></tr></tbody></table>
+      <td>SSH con cifrados débiles <span class="badge b-media" data-tip="Riesgo medio: planificar corrección">Media</span> · servicio con CVE
+      explotable <span class="badge b-alta" data-tip="Riesgo alto: atención prioritaria">Alta</span> · puerto de BBDD expuesto
+      <span class="badge b-alta" data-tip="Riesgo alto: atención prioritaria">Alta</span></td></tr></tbody></table>
 
   <h3>🏠 Red local (LAN)</h3>
   <div class="chat"><b>VOS →</b> Chequeá la seguridad de mi red local y los dispositivos conectados.</div>
   <table><thead><tr><th>Herramientas</th><th>Ejemplo de hallazgos</th></tr></thead>
     <tbody><tr><td class="mono">arp-scan · lan-discovery · nmap · enum4linux-ng · nuclei</td>
-      <td>Impresora/cámara con panel por defecto <span class="badge b-media">Media</span> · recurso SMB
-      accesible sin auth <span class="badge b-alta">Alta</span></td></tr></tbody></table>
+      <td>Impresora/cámara con panel por defecto <span class="badge b-media" data-tip="Riesgo medio: planificar corrección">Media</span> · recurso SMB
+      accesible sin auth <span class="badge b-alta" data-tip="Riesgo alto: atención prioritaria">Alta</span></td></tr></tbody></table>
 
   <h3>☁️ Nube / 📦 Código</h3>
   <div class="grid2">
@@ -231,19 +231,19 @@ cd 0ctopus</pre></div>
 
 <!-- AGENTES -->
 <section id="agentes"><div class="wrap">
-  <h2><span class="no">06</span> 118 agentes que colaboran</h2>
+  <h2><span class="no">06</span> 119 agentes que colaboran</h2>
   <p class="sub">Un orquestador reparte el trabajo entre líderes de equipo, y cada líder coordina a
   sus especialistas. Distribución por dominio:</p>
 
   <div class="donutwrap" style="margin-bottom:26px">
-    <div class="donut" style="background:conic-gradient(var(--celeste) 0 60.2%,var(--c2) 60.2% 70.3%,var(--c3) 70.3% 82.2%,var(--verde) 82.2% 89.8%,var(--amarillo) 89.8% 95.8%,var(--rosa) 95.8% 100%)">
-      <div class="mid"><div class="n">118</div><div class="l">agentes</div></div>
+    <div class="donut" style="background:conic-gradient(var(--celeste) 0 59.7%,var(--c2) 59.7% 69.7%,var(--c3) 69.7% 81.5%,var(--verde) 81.5% 89.9%,var(--amarillo) 89.8% 95.8%,var(--rosa) 95.8% 100%)">
+      <div class="mid"><div class="n">119</div><div class="l">agentes</div></div>
     </div>
     <div class="legend" style="flex-direction:column;gap:8px">
       <span><i style="background:var(--celeste)"></i>Web &amp; aplicaciones — 71</span>
       <span><i style="background:var(--c2)"></i>Red &amp; LAN — 12</span>
       <span><i style="background:var(--c3)"></i>Nube / Config / Deps — 14</span>
-      <span><i style="background:var(--verde)"></i>Coordinación &amp; equipo — 9</span>
+      <span><i style="background:var(--verde)"></i>Coordinación &amp; equipo — 10</span>
       <span><i style="background:var(--amarillo)"></i>Recon &amp; OSINT — 7</span>
       <span><i style="background:var(--rosa)"></i>Cripto &amp; Wireless — 5</span>
     </div>
@@ -267,14 +267,14 @@ cd 0ctopus</pre></div>
 
 <!-- HERRAMIENTAS -->
 <section id="herramientas"><div class="wrap">
-  <h2><span class="no">07</span> 295 herramientas de seguridad</h2>
+  <h2><span class="no">07</span> 404 herramientas de seguridad</h2>
   <p class="sub">Dos capas: <b>propias</b> (en Python) y <b>externas</b> estilo Kali (nmap, nuclei,
   sqlmap, metasploit, aircrack-ng, volatility, radare2, impacket…). No se guardan en el repo: se
   instalan y actualizan solas, siempre a la última versión.</p>
 
   <div class="donutwrap" style="margin:6px 0 26px">
     <div class="donut" style="background:conic-gradient(var(--celeste) 0 18%,var(--c2) 18% 35.3%,var(--c3) 35.3% 47.8%,var(--verde) 47.8% 59.7%,var(--amarillo) 59.7% 74.2%,var(--rosa) 74.2% 100%)">
-      <div class="mid"><div class="n">295</div><div class="l">herramientas</div></div>
+      <div class="mid"><div class="n">404</div><div class="l">herramientas</div></div>
     </div>
     <div class="legend" style="flex-direction:column;gap:8px">
       <span><i style="background:var(--celeste)"></i>Web / OWASP — 53</span>
@@ -382,10 +382,10 @@ cd 0ctopus</pre></div>
     <table>
       <thead><tr><th>ID</th><th>Hallazgo</th><th>Severidad</th><th>Activo</th></tr></thead>
       <tbody>
-        <tr><td class="mono">HALL-003</td><td>MySQL expuesto en el perímetro</td><td><span class="badge b-alta">Alta</span></td><td class="mono">host:3306</td></tr>
-        <tr><td class="mono">HALL-001</td><td>Falta cabecera HSTS</td><td><span class="badge b-media">Media</span></td><td class="mono">/</td></tr>
-        <tr><td class="mono">HALL-002</td><td>Falta Content-Security-Policy</td><td><span class="badge b-media">Media</span></td><td class="mono">/</td></tr>
-        <tr><td class="mono">HALL-004</td><td>Divulgación de versión del servidor</td><td><span class="badge b-baja">Baja</span></td><td class="mono">/</td></tr>
+        <tr><td class="mono">HALL-003</td><td>MySQL expuesto en el perímetro</td><td><span class="badge b-alta" data-tip="Riesgo alto: atención prioritaria">Alta</span></td><td class="mono">host:3306</td></tr>
+        <tr><td class="mono">HALL-001</td><td>Falta cabecera HSTS</td><td><span class="badge b-media" data-tip="Riesgo medio: planificar corrección">Media</span></td><td class="mono">/</td></tr>
+        <tr><td class="mono">HALL-002</td><td>Falta Content-Security-Policy</td><td><span class="badge b-media" data-tip="Riesgo medio: planificar corrección">Media</span></td><td class="mono">/</td></tr>
+        <tr><td class="mono">HALL-004</td><td>Divulgación de versión del servidor</td><td><span class="badge b-baja" data-tip="Riesgo bajo: buena práctica">Baja</span></td><td class="mono">/</td></tr>
       </tbody>
     </table>
     <p style="color:var(--muted);font-size:13px;margin:6px 0 0">Rojo = grave · Amarillo = medio · Verde = bajo · Celeste = informativo.</p>
@@ -427,9 +427,9 @@ cd 0ctopus</pre></div>
 
   <div class="term"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>estructura</span></div>
 <pre>0ctopus/
-├─ .claude/agents/   <span class="out">118 agentes</span> (orquestador, líderes, especialistas)
-├─ .claude/skills/   <span class="out">14 skills</span> (metodología por dominio)
-├─ tools/            herramientas propias + manifiesto de 295 externas
+├─ .claude/agents/   <span class="out">119 agentes</span> (orquestador, líderes, especialistas)
+├─ .claude/skills/   <span class="out">15 skills</span> (metodología por dominio)
+├─ tools/            herramientas propias + manifiesto de 404 externas
 ├─ marco/            documentación del framework
 ├─ auditorias/       trazabilidad por auditoría
 ├─ output/           informes HTML + dashboard
@@ -454,7 +454,7 @@ cd 0ctopus</pre></div>
   <details><summary>¿Cuánto tarda una auditoría?</summary><p>Depende del alcance: un chequeo web no
   intrusivo son minutos; una auditoría completa con escaneos profundos puede llevar más. Claude te
   avisa el progreso.</p></details>
-  <details><summary>¿Necesito instalar las 295 herramientas?</summary><p>No. Se instalan las que haya
+  <details><summary>¿Necesito instalar las 404 herramientas?</summary><p>No. Se instalan las que haya
   (según tu sistema) y los agentes usan las disponibles; si falta una para una tarea, te lo dice y
   la podés instalar pidiéndoselo a Claude.</p></details>
   <details><summary>¿Funciona en Windows, Linux y macOS?</summary><p>Sí. Algunas herramientas externas
@@ -473,7 +473,64 @@ cd 0ctopus</pre></div>
 <footer><div class="wrap">
   Desarrollado por <b>Underc0de</b> — <i>La casa de los informáticos</i> ·
   <a href="https://underc0de.org">underc0de.org</a><br>
+  <b>Créditos:</b> Danilo Vezzoni (Dinno) — Fundador de Underc0de ·
+  <a href="mailto:info@dvezzoni.com">info@dvezzoni.com</a><br>
   Usar solo sobre objetivos autorizados · <span class="mono">end of transmission</span>
 </div></footer>
 
+<div class="progress" id="progress"></div>
+<button class="to-top" id="toTop" title="Volver arriba" aria-label="Volver arriba">↑</button>
+
+<script>
+(function(){
+  // Barra de progreso de lectura
+  var bar=document.getElementById('progress');
+  var toTop=document.getElementById('toTop');
+  function onScroll(){
+    var h=document.documentElement;
+    var sc=h.scrollTop||document.body.scrollTop;
+    var max=(h.scrollHeight-h.clientHeight)||1;
+    bar.style.width=(sc/max*100)+'%';
+    toTop.classList.toggle('show', sc>400);
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // Scroll-spy del nav
+  var navLinks=[].slice.call(document.querySelectorAll('.nav nav a'));
+  var secs=navLinks.map(function(a){var h=a.getAttribute('href');return h&&h[0]==='#'?document.querySelector(h):null;});
+  function spy(){
+    var idx=-1;
+    for(var j=0;j<secs.length;j++){ if(secs[j]&&secs[j].getBoundingClientRect().top<120) idx=j; }
+    navLinks.forEach(function(a,j){ a.classList.toggle('active', j===idx); });
+  }
+  document.addEventListener('scroll',spy,{passive:true});spy();
+
+  // Copiar prompts al hacer click en los bloques .chat
+  [].slice.call(document.querySelectorAll('.chat')).forEach(function(el){
+    el.addEventListener('click',function(){
+      var t=el.innerText.replace(/^\s*(VOS|CLAUDE)\s*→\s*/,'').trim();
+      navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){
+        el.classList.add('copiado');
+        setTimeout(function(){el.classList.remove('copiado');},1500);
+      });
+    });
+  });
+
+  // Contadores animados en el hero
+  [].slice.call(document.querySelectorAll('.stat .n')).forEach(function(el){
+    var m=(el.textContent||'').match(/\d+/); if(!m)return;
+    var end=parseInt(m[0],10), suf=el.textContent.replace(/[\d\s]/g,''), t0=null, dur=1100;
+    function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1);
+      el.textContent=Math.floor(p*end)+(p===1?suf:''); if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  });
+
+  // Aparición de secciones al hacer scroll
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);} });
+  },{threshold:.08});
+  [].slice.call(document.querySelectorAll('section')).forEach(function(s){ s.classList.add('reveal'); obs.observe(s); });
+})();
+</script>
 </body></html>

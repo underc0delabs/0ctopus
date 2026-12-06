@@ -1,16 +1,17 @@
 # Catálogo de agentes — 0ctopus
 
-**118 agentes** del framework de auditorías autorizadas. El `orquestador-auditoria` coordina y
+**119 agentes** del framework de auditorías autorizadas. El `orquestador-auditoria` coordina y
 delega en **líderes de equipo** por dominio, que arman sus escuadrones; `agente-priorizacion-hallazgos`
 y `agente-reporte` consolidan. Modelo de colaboración: [`../../marco/TRABAJO-EN-EQUIPO.md`](../../marco/TRABAJO-EN-EQUIPO.md).
 
 > ⚠️ Todos trabajan **solo sobre objetivos autorizados**. Ver [`../../marco/AUTORIZACION.md`](../../marco/AUTORIZACION.md).
 
-## Coordinación (8)
+## Coordinación y entorno (10)
 - `orquestador-auditoria` — orquestador general.
 - `centinela-alcance` — valida autorización/alcance (fase 0).
+- `agente-entorno` — instala/actualiza/verifica herramientas y prepara auditorías.
 - `agente-lider-recon` · `agente-lider-red` · `agente-lider-web` · `agente-lider-infra` — líderes de equipo.
-- `agente-priorizacion-hallazgos` — triage/CVSS · `agente-reporte` — reporte consolidado.
+- `agente-priorizacion-hallazgos` — triage/CVSS · `agente-analisis-vulnerabilidad` — ficha de explotación (CVE/PoC) · `agente-reporte` — reporte consolidado.
 
 ## Reconocimiento (7)
 `agente-recon-dns` · `agente-enum-subdominios` · `agente-whois` · `agente-wayback` · `agente-geoip` · `agente-osint` · `agente-postura-email`
@@ -55,5 +56,5 @@ y `agente-reporte` consolidan. Modelo de colaboración: [`../../marco/TRABAJO-EN
 `agente-wifi` · `agente-wifi-pmkid`
 
 ---
-**Total: 118 agentes.** Skills de dominio en [`../skills/`](../skills/). Cómo agregar uno:
+**Total: 119 agentes.** Skills de dominio en [`../skills/`](../skills/). Cómo agregar uno:
 [`../../marco/AGREGAR-AGENTES.md`](../../marco/AGREGAR-AGENTES.md).

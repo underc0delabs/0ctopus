@@ -95,7 +95,9 @@ Seguí el [`marco/FLUJO-DE-TRABAJO.md`](../../marco/FLUJO-DE-TRABAJO.md):
 5. **Recolectá** los bloques de handoff de cada subagente (ver
    [`marco/PROTOCOLO-COMUNICACION.md`](../../marco/PROTOCOLO-COMUNICACION.md)) y persistí los
    hallazgos en `auditorias/<nombre>/hallazgos/`.
-6. **Fase 8 — Triage**: `agente-priorizacion-hallazgos` → **Reporte**: `agente-reporte`.
+6. **Fase 8 — Triage y documentación**: `agente-priorizacion-hallazgos` prioriza →
+   `agente-analisis-vulnerabilidad` arma la ficha de cada vuln confirmada (CVE, CVSS, PoC,
+   referencias, remediación) → **Reporte**: `agente-reporte`.
 7. **Cerrá**: indicá al usuario que abra `output/index.html` y resumí riesgo global + hallazgos clave.
 
 ## Delegación

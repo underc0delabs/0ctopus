@@ -12,15 +12,15 @@ Primera versión estable del framework de orquestación de agentes.
 - **Framework de orquestación de agentes** para auditorías autorizadas, documentado en [`marco/`](marco/):
   arquitectura, flujo de trabajo, autorización, protocolo de comunicación, trabajo en equipo,
   catálogo y guías para agregar agentes/skills, con plantillas.
-- **118 agentes** curados en español (`.claude/agents/`): orquestador, 4 líderes de equipo
+- **119 agentes** curados en español (`.claude/agents/`): orquestador, 4 líderes de equipo
   (recon/red/web/infra), centinela de alcance, triage, reporte y especialistas por dominio
   (recon, red/LAN, web — OWASP Top 10 + 50 vulnerabilidades conocidas —, CMS/plataformas,
   config/hardening, nube/contenedores, dependencias/código, cripto y wireless).
-- **14 skills** de metodología (`.claude/skills/`), incluida `owasp-top10` (catálogo de 60 vulns web)
+- **15 skills** de metodología (`.claude/skills/`), incluida `owasp-top10` (catálogo de 60 vulns web)
   y `auditoria-cms` (WordPress, Joomla, Drupal, Magento, PrestaShop, Shopify, Salesforce).
 - **Trabajo en equipo entre agentes**: líderes de dominio que coordinan escuadrones y almacén
   compartido de hallazgos (`auditorias/<n>/hallazgos/`).
-- **Capa de mantenimiento** (`tools/mantenimiento/`): manifiesto de **295 herramientas externas**
+- **Capa de mantenimiento** (`tools/mantenimiento/`): manifiesto de **404 herramientas externas**
   (arsenal estilo Kali) y un **actualizador** — `python 0ctopus.py herramientas` (estado),
   `python 0ctopus.py actualizar` (repo + dependencias de Python + herramientas externas al día) y
   `python 0ctopus.py start` (guía de inicio paso a paso).

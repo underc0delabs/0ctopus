@@ -1,7 +1,7 @@
 # Preguntas frecuentes (FAQ)
 
 ### ¿Qué es 0ctopus?
-Una navaja suiza de seguridad de Underc0de: CLI en Python + reportes HTML + un framework de agentes (118 agentes y 14 skills) para auditorías autorizadas con Claude.
+Una navaja suiza de seguridad de Underc0de: CLI en Python + reportes HTML + un framework de agentes (119 agentes y 15 skills) para auditorías autorizadas con Claude.
 
 ### ¿Necesito Claude para usarlo?
 No. La CLI funciona sola (`python 0ctopus.py ...`). La capa agéntica `.claude/` es un **extra** para orquestar evaluaciones con Claude Code.

@@ -30,7 +30,7 @@ guardáramos dentro del repo, **envejecerían**. Por eso:
 ### Manifiesto
 
 La lista de herramientas externas (binario, comando de versión, métodos de instalación por
-plataforma) vive en `tools/mantenimiento/herramientas.py` — un **arsenal estilo Kali de 295
+plataforma) vive en `tools/mantenimiento/herramientas.py` — un **arsenal estilo Kali de 404
 herramientas**. Agregar una herramienta nueva = agregar una entrada ahí. Incluye, entre otras:
 
 - **Recon/OSINT:** `subfinder`, `amass`, `dnsx`, `httpx`, `dnsrecon`, `dnsenum`, `fierce`, `recon-ng`,

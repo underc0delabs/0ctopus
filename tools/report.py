@@ -116,169 +116,111 @@ def text(title, body):
 def _css():
     return """
 :root{
-  --azul:#212349; --celeste:#3CB7EA; --c2:#3DA4DD; --c3:#4594D1;
-  --rosa:#ff4d6d; --verde:#7dffb0; --amarillo:#F6B40E;
-  --negro:#000; --blanco:#fff;
-  --bg:#05060d; --panel:#0a0c18; --panel2:#0e1122; --border:#1c2347;
-  --text:#d7e3ff; --muted:#6f7cb0;
-  --glow:0 0 18px color-mix(in srgb,var(--celeste) 45%,transparent),0 0 2px var(--celeste);
-  --glow-soft:0 0 10px color-mix(in srgb,var(--celeste) 30%,transparent);
-  --f-display:"Space Grotesk","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-body:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:ui-monospace,"Cascadia Mono","DejaVu Sans Mono",Consolas,monospace;
+  --marca:#212349; --acento:#2b8fc9; --acento2:#3CB7EA;
+  --ok:#1f9d57; --warn:#e08a00; --bad:#d4333f; --info:#2b8fc9; --muted:#64748b;
+  --bg:#eef2f7; --surface:#ffffff; --surface2:#f8fafc; --border:#e2e8f0;
+  --text:#1f2a44; --text2:#475569;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --radius:12px;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono","Cascadia Mono",Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;font-family:var(--f-body);color:var(--text);background:var(--bg);
-  background-image:
-    radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--celeste) 10%,transparent),transparent 55%),
-    radial-gradient(circle at center,color-mix(in srgb,var(--celeste) 9%,transparent) 0 1px,transparent 1.6px);
-  background-size:auto,38px 38px;background-position:center,19px 19px;
-  line-height:1.55;position:relative;
-}
-/* Scanlines + viñeta CRT */
-body::after{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
-  background:
-    repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.14) 2px 3px),
-    radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.45) 100%);
-  mix-blend-mode:multiply;
-}
-a{color:var(--celeste);text-decoration:none}
-a:hover{text-decoration:underline;text-shadow:var(--glow-soft)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 72px;position:relative;z-index:1}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--acento);text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:var(--mono)}
+.hud{display:none}
+.cursor,.key{display:none}
 
-/* cursor parpadeante */
-.cursor{display:inline-block;width:.6ch;height:1em;background:var(--celeste);
-  box-shadow:var(--glow);animation:blink 1.05s steps(2,start) infinite;vertical-align:-2px;margin-left:4px}
-@keyframes blink{50%{opacity:0}}
-@keyframes pulpo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+header.top{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30;box-shadow:var(--shadow)}
+header.top::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--marca),var(--acento2))}
+.top-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:11px 22px}
+.logo{width:40px;height:40px;object-fit:contain}
+.brand{font-weight:700;font-size:19px;color:var(--marca);line-height:1.1}
+.brand b{color:var(--acento)}
+.brand .sub{display:block;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.spacer{flex:1}
+.actions{display:flex;gap:10px;align-items:center}
+.pill{font-size:13px;color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:7px 13px;background:var(--surface2)}
+.btn-pdf{font-family:var(--f);font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--acento);background:var(--acento);color:#fff;border-radius:8px;padding:8px 15px}
+.btn-pdf:hover{background:#1f7bb0}
 
-/* HUD superior tipo terminal */
-.hud{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:2px;
-  border-bottom:1px solid var(--border);padding:6px 16px;background:#02030a;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hud b{color:var(--verde)}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 22px 50px}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+.toc{position:sticky;top:92px;font-size:13.5px}
+.toc .toc-t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.toc a{display:block;color:var(--text2);padding:7px 11px;border-left:2px solid var(--border);border-radius:0 6px 6px 0;margin-bottom:2px}
+.toc a:hover{background:var(--surface);text-decoration:none}
+.toc a.active{color:var(--marca);font-weight:600;border-left-color:var(--acento);background:var(--surface)}
 
-/* Header */
-.top{position:relative;border-bottom:1px solid var(--border);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--azul) 70%,transparent) 0%,transparent 130%);
-  margin-bottom:26px;box-shadow:0 1px 0 color-mix(in srgb,var(--celeste) 30%,transparent)}
-.top-inner{max-width:1120px;margin:0 auto;padding:22px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{height:56px;width:auto;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--celeste) 75%,transparent));
-  animation:pulpo-float 5s ease-in-out infinite}
-.brand{font-family:var(--f-display);font-size:30px;letter-spacing:1px;color:var(--blanco);text-shadow:var(--glow-soft)}
-.brand b{color:var(--celeste);text-shadow:var(--glow)}
-.brand .sub{display:block;font-family:var(--f-mono);font-size:11px;color:var(--celeste);
-  letter-spacing:4px;text-transform:uppercase;margin-top:3px;text-shadow:var(--glow-soft)}
-.top .spacer{flex:1}
-.pill{font-family:var(--f-mono);font-size:12px;color:var(--celeste);border:1px solid var(--celeste);
-  padding:6px 13px;border-radius:4px;background:#02030a;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--celeste) 25%,transparent),var(--glow-soft)}
-.pill:hover{text-decoration:none;box-shadow:var(--glow)}
+h1.title{font-size:28px;font-weight:700;color:var(--marca);margin:0 0 8px;letter-spacing:-.01em}
+.tipo-badge{display:inline-block;font-size:12px;font-weight:600;color:var(--acento);background:rgba(43,143,201,.1);border:1px solid rgba(43,143,201,.3);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;color:var(--text2);font-size:13.5px}
+.meta span{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 12px}
+.meta b{color:var(--text)}
 
-h1.title{font-family:var(--f-display);font-size:34px;margin:8px 0 2px;color:var(--blanco);
-  text-shadow:var(--glow);letter-spacing:1px}
-h1.title::before{content:">_ ";color:var(--celeste)}
-.meta{font-family:var(--f-mono);font-size:13px;color:var(--muted);display:flex;gap:8px;
-  flex-direction:column;margin:12px 0 26px;border-left:2px solid var(--celeste);padding:8px 0 8px 14px;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--celeste) 6%,transparent),transparent)}
-.meta span::before{content:"$ ";color:var(--verde)}
-.meta b{color:var(--text);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 26px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);border-top:3px solid var(--acc,var(--acento))}
+.tile .v{font-size:25px;font-weight:700;color:var(--marca);line-height:1.15;word-break:break-word}
+.tile .l{font-size:11.5px;color:var(--muted);margin-top:7px;text-transform:uppercase;letter-spacing:.05em}
 
-/* HUD stat tiles */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:0 0 30px}
-.tile{background:#02030a;border:1px solid var(--border);border-radius:6px;padding:18px 18px 16px;
-  position:relative;overflow:hidden;box-shadow:inset 0 0 22px rgba(0,0,0,.6)}
-.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc,var(--celeste));
-  box-shadow:0 0 12px var(--acc,var(--celeste))}
-.tile::after{content:"+";position:absolute;top:6px;right:9px;color:var(--acc,var(--celeste));
-  font-family:var(--f-mono);opacity:.5}
-.tile .v{font-family:var(--f-display);font-size:32px;line-height:1;color:var(--acc,var(--celeste));
-  text-shadow:0 0 14px color-mix(in srgb,var(--acc,var(--celeste)) 55%,transparent)}
-.tile .l{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);margin-top:9px}
-.tile .l::before{content:"// "}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin:0 0 20px;overflow:hidden;scroll-margin-top:92px}
+.section>h2{font-size:16px;font-weight:600;color:var(--marca);margin:0;padding:15px 20px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.section .body{padding:18px 20px}
 
-/* Section */
-.section{background:var(--panel);border:1px solid var(--border);border-radius:8px;margin:0 0 22px;overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(60,183,234,.06)}
-.section > h2{font-family:var(--f-display);font-size:19px;margin:0;padding:13px 18px;color:var(--celeste);
-  border-bottom:1px solid var(--border);background:linear-gradient(90deg,var(--panel2),transparent);
-  letter-spacing:1px;text-shadow:var(--glow-soft)}
-.section > h2::before{content:"[ ";color:var(--verde)}
-.section > h2::after{content:" ]";color:var(--verde)}
-.section .body{padding:4px 2px}
-
-/* Tables */
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--border);vertical-align:top}
-th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--celeste);
-  background:#02030a}
-th::before{content:"# ";color:var(--muted)}
-td{font-family:var(--f-mono);word-break:break-word;color:var(--text)}
-tbody tr{transition:background .12s}
-tbody tr:hover{background:color-mix(in srgb,var(--celeste) 8%,transparent);box-shadow:inset 2px 0 var(--celeste)}
-.row-ok td:first-child{box-shadow:inset 3px 0 var(--verde)}
-.row-bad td:first-child{box-shadow:inset 3px 0 var(--rosa)}
-.row-warn td:first-child{box-shadow:inset 3px 0 var(--amarillo)}
+th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:9px 12px;border-bottom:2px solid var(--border)}
+td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
+tbody tr:nth-child(even){background:var(--surface2)}
+tbody tr:hover{background:#eff6fd}
+tr.row-bad td:first-child{box-shadow:inset 3px 0 var(--bad)}
+tr.row-warn td:first-child{box-shadow:inset 3px 0 var(--warn)}
+tr.row-ok td:first-child{box-shadow:inset 3px 0 var(--ok)}
 
-/* key/value */
-.kv{display:grid;grid-template-columns:210px 1fr;gap:1px;background:var(--border)}
-.kv .k,.kv .v{background:var(--panel);padding:9px 16px;font-family:var(--f-mono);font-size:13px}
-.kv .k{color:var(--celeste);text-transform:uppercase;font-size:11px;letter-spacing:1px}
-.kv .k::after{content:" ::";color:var(--muted)}
-.kv .v{color:var(--text)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--border);color:var(--text2);background:var(--surface2)}
+.badge.ok{color:#0f7a43;background:rgba(31,157,87,.12);border-color:rgba(31,157,87,.3)}
+.badge.warn{color:#a35b00;background:rgba(224,138,0,.12);border-color:rgba(224,138,0,.3)}
+.badge.bad{color:#b11d28;background:rgba(212,51,63,.12);border-color:rgba(212,51,63,.3)}
 
-/* list */
-ul.clean{list-style:none;margin:0;padding:8px 0}
-ul.clean li{font-family:var(--f-mono);font-size:13px;padding:7px 18px;border-bottom:1px solid var(--border)}
-ul.clean li::before{content:"\\25B8 ";color:var(--celeste);text-shadow:var(--glow-soft)}
+[data-tip]{position:relative;cursor:help;border-bottom:1px dotted var(--muted)}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);background:var(--marca);color:#fff;font-size:12px;font-weight:400;line-height:1.4;width:max-content;max-width:240px;padding:8px 11px;border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:50}
+[data-tip]:hover::before{content:"";position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--marca);z-index:50}
 
-/* terminal block con chrome */
-.termwrap{border-top:1px solid var(--border)}
-.termbar{display:flex;align-items:center;gap:7px;padding:8px 14px;background:#02030a;border-bottom:1px solid var(--border);
-  font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:1px}
-.termbar i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.termbar .r{background:var(--rosa)}.termbar .y{background:var(--amarillo)}.termbar .g{background:var(--verde)}
-.termbar span{margin-left:6px}
-pre.term{margin:0;padding:18px;background:#010209;color:#8af5c0;font-family:var(--f-mono);
-  font-size:13px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;
-  text-shadow:0 0 8px rgba(125,255,176,.25);
-  background-image:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.25) 2px 3px)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.kv .k{background:var(--surface2);padding:9px 14px;font-weight:600;color:var(--text2);font-size:13.5px}
+.kv .v{background:var(--surface);padding:9px 14px;font-size:13.5px}
 
-/* badges */
-.badge{font-family:var(--f-mono);font-size:11px;padding:3px 10px;border-radius:3px;border:1px solid var(--border);
-  background:#02030a;color:var(--celeste);white-space:nowrap;box-shadow:var(--glow-soft)}
-.badge.ok{color:var(--verde);border-color:color-mix(in srgb,var(--verde) 55%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--verde) 35%,transparent)}
-.badge.bad{color:var(--rosa);border-color:color-mix(in srgb,var(--rosa) 55%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--rosa) 35%,transparent)}
-.badge.warn{color:var(--amarillo);border-color:color-mix(in srgb,var(--amarillo) 55%,transparent);box-shadow:0 0 10px color-mix(in srgb,var(--amarillo) 35%,transparent)}
+ul.clean{margin:0;padding:0;list-style:none}
+ul.clean li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid var(--border)}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"\\25B8";position:absolute;left:4px;color:var(--acento)}
 
-/* dashboard */
-.search{width:100%;padding:13px 16px;background:#02030a;border:1px solid var(--border);border-radius:5px;
-  color:var(--text);font-family:var(--f-mono);font-size:14px;margin-bottom:18px}
-.search::placeholder{color:var(--muted)}
-.search:focus{outline:none;border-color:var(--celeste);box-shadow:var(--glow)}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.chip{font-family:var(--f-mono);font-size:12px;padding:6px 13px;border-radius:4px;border:1px solid var(--border);
-  background:#02030a;color:var(--muted);cursor:pointer;transition:all .12s}
-.chip:hover{color:var(--celeste);border-color:var(--celeste)}
-.chip.active{color:var(--negro);background:var(--celeste);border-color:var(--celeste);box-shadow:var(--glow);font-weight:700}
-.btn{display:inline-block;font-family:var(--f-mono);font-size:12px;padding:6px 14px;border-radius:4px;
-  background:var(--celeste);color:#02030a;font-weight:700;box-shadow:var(--glow-soft)}
-.btn:hover{text-decoration:none;box-shadow:var(--glow)}
-.empty{text-align:center;color:var(--muted);font-family:var(--f-mono);padding:40px}
+.note{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--acento);border-radius:8px;padding:14px 16px;white-space:pre-wrap;color:var(--text);font-size:14.5px;line-height:1.7}
+.termwrap{margin:0}.termbar{display:none}.term{margin:0}
 
-footer{text-align:center;color:var(--muted);font-family:var(--f-mono);font-size:12px;margin-top:42px;
-  padding-top:20px;border-top:1px solid var(--border)}
-footer b{color:var(--celeste);text-shadow:var(--glow-soft)}
-footer .key{display:block;color:var(--border);font-size:10px;letter-spacing:3px;margin-top:8px;word-break:break-all}
+.search{width:100%;font-family:var(--f);font-size:14px;padding:11px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);margin:0 0 14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{font-size:13px;color:var(--text2);border:1px solid var(--border);border-radius:999px;padding:6px 13px;cursor:pointer;background:var(--surface)}
+.chip.active{background:var(--marca);color:#fff;border-color:var(--marca)}
+.btn{display:inline-block;font-size:13px;font-weight:600;color:var(--acento);border:1px solid var(--border);border-radius:7px;padding:6px 12px;background:var(--surface)}
+.btn:hover{background:var(--surface2);text-decoration:none}
+.empty{text-align:center;color:var(--muted);padding:30px}
 
-@media(max-width:640px){.kv{grid-template-columns:1fr}.brand{font-size:22px}h1.title{font-size:26px}}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;padding:18px 0 0;border-top:1px solid var(--border)}
+footer b{color:var(--marca)}
+
+@media(max-width:860px){.layout{grid-template-columns:1fr}.toc{display:none}}
 @media print{
-  body{background:#fff;color:#000}body::after{display:none}
-  .section,.tile{break-inside:avoid;box-shadow:none}
-  .brand,.brand b,h1.title,.tile .v{text-shadow:none}
-  .logo{animation:none}
+  @page{margin:14mm}
+  body{background:#fff;font-size:12px}
+  header.top{position:static;box-shadow:none}
+  .actions,.btn-pdf,.toc,.search,.toolbar,.btn{display:none !important}
+  .layout{grid-template-columns:1fr;gap:0}
+  .section,.tile{box-shadow:none;break-inside:avoid}
+  a{color:var(--text);text-decoration:none}
+  tbody tr:hover{background:transparent}
 }
 """
 
@@ -287,44 +229,29 @@ def _fonts_link():
     return ('<link rel="preconnect" href="https://fonts.googleapis.com">'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?'
-            'family=Space+Grotesk:wght@400;500;600;700&'
-            'family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">')
-
-
-# Clave binaria de marca Underc0de ("underc0de" en binario) para el HUD/pie
-_BIN_KEY = ('01110101 01101110 01100100 01100101 01110010 '
-            '01100011 00110000 01100100 01100101')
+            'family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">')
 
 
 def _header(subtitle, back_link=False):
-    back = '<a class="pill" href="../index.html">&larr; Dashboard</a>' if back_link else \
-           '<span class="pill">root@underc0de</span>'
-    prompt = 'root@underc0de:~/0ctopus#'
-    return f"""<div class="hud">{_BIN_KEY} &nbsp;::&nbsp; <b>INIT</b> underc0de.sys &nbsp;::&nbsp; status <b>ONLINE</b></div>
-<header class="top"><div class="top-inner">
-  <img class="logo" src="{LOGO_URL}" alt="Underc0de" onerror="this.style.display='none'">
-  <div class="brand">Underc<b>0</b>de<span class="sub">{html.escape(subtitle)}</span></div>
-  <div class="spacer"></div>
-  {back}
-</div>
-<div class="hud" style="border-top:1px solid var(--border);border-bottom:none">
-  <span style="color:var(--verde)">{prompt}</span> ./0ctopus --run<span class="cursor"></span>
-</div></header>"""
+    back = '<a class="pill" href="../index.html">&larr; Dashboard</a>' if back_link else ''
+    return (
+        '<header class="top"><div class="top-inner">'
+        f'<img class="logo" src="{LOGO_URL}" alt="Underc0de" onerror="this.style.display=\'none\'">'
+        f'<div class="brand">Underc<b>0</b>de<span class="sub">{html.escape(subtitle)}</span></div>'
+        '<div class="spacer"></div>'
+        f'<div class="actions">{back}'
+        '<button class="btn-pdf" onclick="window.print()">&#x2B07; Exportar PDF</button>'
+        '</div></div></header>'
+    )
 
 
 def _footer():
     year = datetime.now().year
-    return (f'<footer>// EOF &mdash; generado por <b>0ctopus</b> &middot; '
-            f'Underc<b>0</b>de Security Toolkit &middot; {year}<span class="cursor"></span><br>'
-            f'<a href="https://underc0de.org" target="_blank" rel="noopener">underc0de.org</a>'
-            f'<span class="key">{_BIN_KEY}</span></footer>')
+    return (f'<footer>Generado por <b>0ctopus</b> &middot; Underc0de Security Toolkit &middot; {year} '
+            f'&middot; <a href="https://underc0de.org" target="_blank" rel="noopener">underc0de.org</a></footer>')
 
 
-# ===========================================================================
-# Render de secciones
-# ===========================================================================
 def _badge_for(value):
-    """Devuelve clase de badge según el contenido textual de una celda."""
     v = str(value).lower()
     if 'vulnerable' in v:
         return 'bad'
@@ -338,10 +265,20 @@ def _badge_for(value):
     return ''
 
 
-def _render_section(s):
+_TIP = {'ok': 'Correcto / sin problema detectado',
+        'warn': 'Requiere atención',
+        'bad': 'Problema o vulnerabilidad detectada'}
+
+
+def _anchor(title):
+    a = re.sub(r'[^a-z0-9]+', '-', str(title).lower()).strip('-')
+    return a[:40] or 'sec'
+
+
+def _render_section(s, sid=''):
     t = s['type']
     title = html.escape(s['title'])
-    out = [f'<section class="section"><h2>{title}</h2><div class="body">']
+    out = [f'<section class="section" id="{sid}"><h2>{title}</h2><div class="body">']
 
     if t == 'table':
         out.append('<table><thead><tr>')
@@ -359,7 +296,8 @@ def _render_section(s):
                 val = html.escape(str(cell))
                 if sc is not None and i == sc:
                     b = _badge_for(cell)
-                    val = f'<span class="badge {b}">{val}</span>'
+                    tip = f' data-tip="{_TIP[b]}"' if b in _TIP else ''
+                    val = f'<span class="badge {b}"{tip}>{val}</span>'
                 out.append(f'<td>{val}</td>')
             out.append('</tr>')
         out.append('</tbody></table>')
@@ -380,26 +318,44 @@ def _render_section(s):
             out.append('<div class="empty">Sin resultados</div>')
 
     elif t == 'text':
-        out.append('<div class="termwrap"><div class="termbar">'
-                   '<i class="r"></i><i class="y"></i><i class="g"></i>'
-                   '<span>output.log</span></div>'
-                   f'<pre class="term">{html.escape(s["body"])}</pre></div>')
+        out.append(f'<div class="note">{html.escape(s["body"])}</div>')
 
     out.append('</div></section>')
     return ''.join(out)
 
 
-# ===========================================================================
-# Render del documento de reporte
-# ===========================================================================
-def _render_report(tool, title, target, stats, sections, dt):
+_SCRIPT_REPORT = """
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(!links.length)return;
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){
+    var idx=0;
+    for(var j=0;j<secs.length;j++){ if(secs[j]&&secs[j].getBoundingClientRect().top<140) idx=j; }
+    links.forEach(function(a,j){ a.classList.toggle('active', j===idx); });
+  }
+  document.addEventListener('scroll',spy,{passive:true});
+  window.addEventListener('resize',spy);spy();
+})();
+</script>
+"""
+
+
+def _render_report(tool, title, target, stats, sections, dt, tipo=None):
     tiles = ''.join(
         f'<div class="tile" style="--acc:{ACCENTS.get(s.get("accent", "info"), ACCENTS["info"])}">'
         f'<div class="v">{html.escape(str(s["value"]))}</div>'
         f'<div class="l">{html.escape(str(s["label"]))}</div></div>'
         for s in stats
     )
-    body = ''.join(_render_section(s) for s in sections)
+    ids = [f's{i}' for i in range(len(sections))]
+    body = ''.join(_render_section(s, ids[i]) for i, s in enumerate(sections))
+    toc_links = ''.join(
+        f'<a href="#{ids[i]}">{html.escape(s["title"])}</a>' for i, s in enumerate(sections)
+    )
+    toc = f'<nav class="toc"><div class="toc-t">Contenido</div>{toc_links}</nav>' if sections else '<div></div>'
+    tipo_badge = f'<div class="tipo-badge">{html.escape(tipo)}</div>' if tipo else ''
     return f"""<!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -408,28 +364,55 @@ def _render_report(tool, title, target, stats, sections, dt):
 <style>{_css()}</style>
 </head><body>
 {_header('Reporte de seguridad', back_link=True)}
-<div class="wrap">
+<div class="wrap"><div class="layout">
+{toc}
+<div class="content">
+  {tipo_badge}
   <h1 class="title">{html.escape(title)}</h1>
   <div class="meta">
-    <span>🎯 Objetivo: <b>{html.escape(target)}</b></span>
-    <span>🧰 Herramienta: <b>{html.escape(tool)}</b></span>
-    <span>🕒 Fecha: <b>{html.escape(dt)}</b></span>
+    <span>Objetivo: <b>{html.escape(target)}</b></span>
+    <span>Herramienta: <b>{html.escape(tool)}</b></span>
+    <span>Fecha: <b>{html.escape(dt)}</b></span>
   </div>
   <div class="stats">{tiles}</div>
   {body}
   {_footer()}
 </div>
+</div></div>
+{_SCRIPT_REPORT}
 </body></html>"""
 
 
-# ===========================================================================
-# Dashboard / index
-# ===========================================================================
+_SCRIPT_DASH = """
+<script>
+(function(){
+  var q=document.getElementById('q');
+  var rows=[].slice.call(document.querySelectorAll('#tbl tbody tr'));
+  var tool='*';
+  function apply(){
+    var term=(q&&q.value||'').toLowerCase();
+    rows.forEach(function(r){
+      var okT=tool==='*'||r.dataset.tool===tool;
+      var okS=!term||(r.dataset.search||'').indexOf(term)>-1;
+      r.style.display=(okT&&okS)?'':'none';
+    });
+  }
+  q&&q.addEventListener('input',apply);
+  var chips=document.getElementById('chips');
+  chips&&chips.addEventListener('click',function(e){
+    var c=e.target.closest('.chip'); if(!c)return;
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active');});
+    c.classList.add('active'); tool=c.dataset.tool; apply();
+  });
+})();
+</script>
+"""
+
+
 def _render_dashboard(entries):
     total = len(entries)
     tools = sorted({e['tool'] for e in entries})
     last = entries[0]['datetime'] if entries else '—'
-    # objetivo mas frecuente
     targets = {}
     for e in entries:
         targets[e['target']] = targets.get(e['target'], 0) + 1
@@ -446,11 +429,9 @@ def _render_dashboard(entries):
         f'<div class="l">{html.escape(l)}</div></div>'
         for l, v, a in kpis
     )
-
     chips = '<span class="chip active" data-tool="*">Todos</span>' + ''.join(
         f'<span class="chip" data-tool="{html.escape(t)}">{html.escape(t)}</span>' for t in tools
     )
-
     rows = []
     for e in entries:
         statbits = ' · '.join(f'{html.escape(str(s["label"]))}: {html.escape(str(s["value"]))}'
@@ -464,7 +445,7 @@ def _render_dashboard(entries):
             f'<td><span class="badge">{html.escape(e["tool"])}</span></td>'
             f'<td>{html.escape(e["target"])}</td>'
             f'<td style="color:var(--muted)">{statbits}</td>'
-            f'<td><a class="btn" href="{html.escape(rel)}">Ver →</a></td>'
+            f'<td><a class="btn" href="{html.escape(rel)}">Ver &rarr;</a></td>'
             f'</tr>'
         )
     tbody = ''.join(rows) if rows else \
@@ -482,10 +463,8 @@ def _render_dashboard(entries):
   <h1 class="title">Panel de Reportes</h1>
   <div class="meta"><span>Dashboard central de 0ctopus — resultados de todas las herramientas.</span></div>
   <div class="stats">{tiles}</div>
-
-  <input id="q" class="search" type="search" placeholder="🔎 Buscar por objetivo, herramienta o título...">
+  <input id="q" class="search" type="search" placeholder="Buscar por objetivo, herramienta o título...">
   <div class="toolbar" id="chips">{chips}</div>
-
   <section class="section"><h2>Reportes generados ({total})</h2><div class="body">
     <table id="tbl"><thead><tr>
       <th>Fecha</th><th>Herramienta</th><th>Objetivo</th><th>Resumen</th><th></th>
@@ -493,30 +472,10 @@ def _render_dashboard(entries):
   </div></section>
   {_footer()}
 </div>
-<script>
-const q=document.getElementById('q'),rows=[...document.querySelectorAll('#tbl tbody tr')];
-let tool='*';
-function apply(){{
-  const term=(q.value||'').toLowerCase();
-  rows.forEach(r=>{{
-    const okT=tool==='*'||r.dataset.tool===tool;
-    const okS=!term||(r.dataset.search||'').includes(term);
-    r.style.display=(okT&&okS)?'':'none';
-  }});
-}}
-q&&q.addEventListener('input',apply);
-document.getElementById('chips').addEventListener('click',e=>{{
-  const c=e.target.closest('.chip');if(!c)return;
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
-  c.classList.add('active');tool=c.dataset.tool;apply();
-}});
-</script>
+{_SCRIPT_DASH}
 </body></html>"""
 
 
-# ===========================================================================
-# API principal
-# ===========================================================================
 def _slug(s):
     s = re.sub(r'^https?://', '', str(s))
     s = re.sub(r'[^a-zA-Z0-9._-]+', '_', s).strip('_')
@@ -532,7 +491,7 @@ def _load_manifest():
         return []
 
 
-def save(tool, title, target, sections, stats=None, raw=None):
+def save(tool, title, target, sections, stats=None, raw=None, tipo=None):
     """
     Guarda un reporte HTML, actualiza el manifiesto y regenera el dashboard.
 
@@ -560,7 +519,7 @@ def save(tool, title, target, sections, stats=None, raw=None):
     filepath = os.path.join(REPORTS_DIR, filename)
 
     with open(filepath, 'w', encoding='utf-8') as f:
-        f.write(_render_report(tool, title, target, stats, sections, dt_human))
+        f.write(_render_report(tool, title, target, stats, sections, dt_human, tipo))
 
     # Actualizar manifiesto (mas reciente primero)
     entries = _load_manifest()
@@ -623,4 +582,5 @@ def build_from_json(path):
         sections=doc.get('sections', []),
         stats=doc.get('stats', []),
         raw=doc.get('raw'),
+        tipo=doc.get('tipo'),
     )
