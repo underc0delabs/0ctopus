@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio rápido · 0ctopus — Underc0de</title>
+<link rel="icon" href="assets/0ctopus-logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/0ctopus-logo.png" alt=""><span>Underc<b>0</b>de&nbsp;·&nbsp;0ctopus</span></a>
+  <nav>
+    <a href="index.html">← Inicio</a>
+    <a href="#requisitos">Requisitos</a>
+    <a href="#instalar">Instalar</a>
+    <a href="#usar">Usar</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#problemas">Problemas</a>
+    <a href="#glosario">Glosario</a>
+  </nav>
+</div></header>
+
+<section class="hero" style="border-bottom:none;padding-bottom:20px"><div class="wrap">
+  <div class="hud">&gt; guía para principiantes · de cero a tu primera auditoría</div>
+  <h1>Inicio <b>rápido</b></h1>
+  <p class="lead">Todo explicado paso a paso, sin dar nada por sabido. Si nunca usaste una terminal,
+  tranquilo: acá está cada paso.</p>
+  <div class="warn"><b>⚠ Antes de empezar:</b> usá 0ctopus <b>solo</b> sobre sitios, servidores o
+  redes que son tuyos o para los que tenés permiso por escrito. Analizar algo ajeno sin autorización es ilegal.</div>
+</div></section>
+
+<section id="requisitos"><div class="wrap">
+  <h2><span class="no">01</span> Requisitos (una sola vez)</h2>
+  <p class="sub">Necesitás dos programas. Para ver si ya los tenés, abrí una terminal y escribí
+  <code>python --version</code> y <code>git --version</code>.</p>
+  <table>
+    <thead><tr><th>Programa</th><th>Para qué</th><th>Dónde se baja</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">Python 3.10+</td><td>Hace funcionar 0ctopus</td><td><a href="https://www.python.org/downloads/">python.org</a> (en Windows marcá «Add Python to PATH»)</td></tr>
+      <tr><td class="mono">Git</td><td>Descarga el proyecto</td><td><a href="https://git-scm.com/downloads">git-scm.com</a></td></tr>
+      <tr><td class="mono">Claude Code</td><td>Donde le hablás a los agentes</td><td>La app de Claude Code</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:13.5px">¿Cómo abro una terminal? <b>Windows:</b> menú Inicio → «PowerShell». <b>macOS:</b> ⌘+Espacio → «Terminal». <b>Linux:</b> Ctrl+Alt+T.</p>
+</div></section>
+
+<section id="instalar"><div class="wrap">
+  <h2><span class="no">02</span> Instalar</h2>
+  <div class="step"><div class="num">1</div><div class="b">
+    <h4>Descargá el proyecto (único paso por consola)</h4>
+    <div class="term"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>terminal — solo esta vez</span></div>
+<pre><span class="cmt"># traer 0ctopus</span>
+git clone https://github.com/underc0delabs/0ctopus.git
+cd 0ctopus</pre></div>
+  </div></div>
+  <div class="step"><div class="num">2</div><div class="b">
+    <h4>Abrí el proyecto en Claude Code y pedí que instale</h4>
+    Desde acá, <b>todo por prompts</b>. No volvés a escribir comandos:
+    <div class="chat"><b>VOS →</b> Instalá 0ctopus y todas las herramientas de seguridad.</div>
+    <div class="chat" style="border-color:var(--verde);background:color-mix(in srgb,var(--verde) 8%,transparent)"><b style="color:var(--verde)">CLAUDE →</b> Ejecuto el instalador y el actualizador por vos y te aviso qué quedó listo. ✅</div>
+  </div></div>
+  <div class="step"><div class="num">3</div><div class="b">
+    <h4>Verificá cuando quieras</h4>
+    <div class="chat"><b>VOS →</b> ¿Qué herramientas tengo instaladas? ¿Falta alguna?</div>
+  </div></div>
+</div></section>
+
+<section id="usar"><div class="wrap">
+  <h2><span class="no">03</span> Tu primera auditoría</h2>
+  <p class="sub">Le hablás a Claude como a una persona. Él te guía con preguntas y hace el trabajo.</p>
+  <div class="step"><div class="num">A</div><div class="b"><h4>Decile qué revisar</h4>
+    <div class="chat"><b>VOS →</b> Quiero auditar la seguridad de mi sitio https://miempresa.com. Tengo autorización.</div></div></div>
+  <div class="step"><div class="num">B</div><div class="b"><h4>Respondé sus preguntas</h4>
+    <div class="chat" style="border-color:var(--verde);background:color-mix(in srgb,var(--verde) 8%,transparent)"><b style="color:var(--verde)">CLAUDE →</b> ¿Es una web, un servidor o tu red local? ¿Confirmás que tenés autorización?</div></div></div>
+  <div class="step"><div class="num">C</div><div class="b"><h4>Dejá que trabaje</h4>Coordina al equipo de agentes, corre las herramientas y arma el informe.</div></div>
+
+  <h3>Más ejemplos de prompts</h3>
+  <div class="grid2">
+    <div class="card"><h4>🛒 CMS / tienda</h4><div class="chat">Revisá mi tienda WordPress / Shopify / PrestaShop.</div></div>
+    <div class="card"><h4>🖥️ Servidor</h4><div class="chat">Escaneá este servidor: puertos, servicios y CVE. IP 203.0.113.10 (es mío).</div></div>
+    <div class="card"><h4>🏠 Red local</h4><div class="chat">Chequeá la seguridad de mi red local.</div></div>
+    <div class="card"><h4>📦 Código</h4><div class="chat">Analizá dependencias y buscá secretos en este repositorio.</div></div>
+  </div>
+</div></section>
+
+<section id="resultados"><div class="wrap">
+  <h2><span class="no">04</span> Ver los resultados</h2>
+  <p class="sub">Cuando termina, Claude deja un informe visual. Abrilo en el navegador:
+  <code>output/index.html</code>. Vas a ver los hallazgos por gravedad:</p>
+  <div class="legend">
+    <span><i style="background:var(--rosa)"></i>Rojo = grave</span>
+    <span><i style="background:var(--amarillo)"></i>Amarillo = medio</span>
+    <span><i style="background:var(--verde)"></i>Verde = bajo</span>
+    <span><i style="background:var(--celeste)"></i>Celeste = informativo</span>
+  </div>
+</div></section>
+
+<section id="autorizacion"><div class="wrap">
+  <h2><span class="no">05</span> Sobre el permiso</h2>
+  <p class="sub">Podés usar 0ctopus sobre lo que es tuyo, o lo de un cliente que te dio permiso
+  por escrito. <b>Nunca</b> sobre terceros sin autorización. Es una herramienta de defensa.</p>
+  <div class="chat"><b>VOS →</b> Empecemos una auditoría para el cliente X. Creá la carpeta y ayudame a definir el alcance.</div>
+  Claude crea la carpeta de la auditoría y te ayuda a completar el alcance y el permiso.
+</div></section>
+
+<section id="problemas"><div class="wrap">
+  <h2><span class="no">06</span> Problemas comunes</h2>
+  <table>
+    <thead><tr><th>Síntoma</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">python: command not found</td><td>Instalá Python y reabrí la terminal (en Windows a veces es <code>py</code>).</td></tr>
+      <tr><td class="mono">git: command not found</td><td>Instalá Git.</td></tr>
+      <tr><td>Falla al bajar una herramienta</td><td>Seguí: pedile a Claude «instalá las que falten».</td></tr>
+      <tr><td>Windows: «no se pueden ejecutar scripts»</td><td>Corré una vez <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</td></tr>
+      <tr><td>Un escaneo dice que falta una herramienta</td><td>Pedile a Claude que la instale; el mensaje te dice el nombre.</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section id="glosario"><div class="wrap">
+  <h2><span class="no">07</span> Glosario mínimo</h2>
+  <details><summary>Auditoría</summary><p>Revisión de seguridad para encontrar problemas.</p></details>
+  <details><summary>Agente</summary><p>Un «especialista» de Claude que hace una tarea (ej. analizar una web).</p></details>
+  <details><summary>Orquestador</summary><p>El agente jefe: te hace preguntas y reparte el trabajo.</p></details>
+  <details><summary>Vulnerabilidad</summary><p>Una falla de seguridad que alguien podría aprovechar.</p></details>
+  <details><summary>Reporte</summary><p>El informe con lo encontrado y cómo arreglarlo (<code>output/index.html</code>).</p></details>
+  <p style="margin-top:18px"><a class="btn" href="index.html">← Volver a la documentación completa</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  Desarrollado por <b>Underc0de</b> — <i>La casa de los informáticos</i> ·
+  <a href="https://underc0de.org">underc0de.org</a>
+</div></footer>
+
+</body></html>

@@ -123,7 +123,7 @@ def _css():
   --text:#d7e3ff; --muted:#6f7cb0;
   --glow:0 0 18px color-mix(in srgb,var(--celeste) 45%,transparent),0 0 2px var(--celeste);
   --glow-soft:0 0 10px color-mix(in srgb,var(--celeste) 30%,transparent);
-  --f-display:"Pixelify Sans",ui-monospace,Consolas,monospace;
+  --f-display:"Space Grotesk","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-body:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:ui-monospace,"Cascadia Mono","DejaVu Sans Mono",Consolas,monospace;
 }
@@ -287,7 +287,7 @@ def _fonts_link():
     return ('<link rel="preconnect" href="https://fonts.googleapis.com">'
             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link href="https://fonts.googleapis.com/css2?'
-            'family=Pixelify+Sans:wght@400;500;600;700&'
+            'family=Space+Grotesk:wght@400;500;600;700&'
             'family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">')
 
 
@@ -394,9 +394,9 @@ def _render_section(s):
 # ===========================================================================
 def _render_report(tool, title, target, stats, sections, dt):
     tiles = ''.join(
-        f'<div class="tile" style="--acc:{ACCENTS.get(s["accent"], ACCENTS["info"])}">'
-        f'<div class="v">{html.escape(s["value"])}</div>'
-        f'<div class="l">{html.escape(s["label"])}</div></div>'
+        f'<div class="tile" style="--acc:{ACCENTS.get(s.get("accent", "info"), ACCENTS["info"])}">'
+        f'<div class="v">{html.escape(str(s["value"]))}</div>'
+        f'<div class="l">{html.escape(str(s["label"]))}</div></div>'
         for s in stats
     )
     body = ''.join(_render_section(s) for s in sections)
@@ -453,7 +453,7 @@ def _render_dashboard(entries):
 
     rows = []
     for e in entries:
-        statbits = ' · '.join(f'{html.escape(s["label"])}: {html.escape(s["value"])}'
+        statbits = ' · '.join(f'{html.escape(str(s["label"]))}: {html.escape(str(s["value"]))}'
                               for s in e.get('stats', [])[:3])
         rel = e['file'].replace('\\', '/')
         rel = rel[len(OUTPUT_DIR) + 1:] if rel.startswith(OUTPUT_DIR + '/') else rel
@@ -596,7 +596,7 @@ def rebuild_index():
 def build_from_json(path):
     """
     Construye un reporte a partir de un archivo JSON. Pensado para que un
-    agente (p. ej. el 'report-writer') escriba un documento estructurado y
+    agente (p. ej. el 'agente-reporte') escriba un documento estructurado y
     lo convierta en HTML sin pasar contenido por la línea de comandos.
 
     Esquema esperado:

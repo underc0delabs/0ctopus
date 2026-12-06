@@ -8,23 +8,36 @@ import click
 from colorama import init, Fore, Style
 from datetime import datetime
 from config import HOST, URL_BASE
+from tools.version import VERSION
 
-from tools.portscanner import scan as portscan
-from tools.dirb import crawl_links
-from tools.subdomain_enum import enumerate as enum_subdomains_tool
-from tools.vuln_check import check as vuln_check
-from tools.packet_sniffer import sniff_packets, save_pcap
-from tools.ip_geolocator import cmd_geoip
-from tools.whois_lookup import cmd_whois
-from tools.admin_finder import cmd_find_admin
-from tools.wifi_scanner import cmd_wifi_scan
-from tools.wifi_handshake import cmd_wifi_handshake
-from tools.handshake_crack import cmd_wifi_crack
-from tools.dns_recon import cmd_dns_recon
-from tools.header_analyzer import cmd_header_analyzer
-from tools.hash_identify import cmd_hash_identify
-from tools.wayback_urls import cmd_wayback
-from tools.arp_scan import cmd_arp_scan
+# Herramientas organizadas por tipo de testing (tools/<categoría>/<módulo>.py)
+from tools.redes.portscanner import scan as portscan
+from tools.web.dirb import crawl_links
+from tools.reconocimiento.subdomain_enum import enumerate as enum_subdomains_tool
+from tools.web.vuln_check import check as vuln_check
+from tools.redes.packet_sniffer import sniff_packets, save_pcap
+from tools.reconocimiento.ip_geolocator import cmd_geoip
+from tools.reconocimiento.whois_lookup import cmd_whois
+from tools.web.admin_finder import cmd_find_admin
+from tools.wireless.wifi_scanner import cmd_wifi_scan
+from tools.wireless.wifi_handshake import cmd_wifi_handshake
+from tools.wireless.handshake_crack import cmd_wifi_crack
+from tools.reconocimiento.dns_recon import cmd_dns_recon
+from tools.web.header_analyzer import cmd_header_analyzer
+from tools.cripto.hash_identify import cmd_hash_identify
+from tools.reconocimiento.wayback_urls import cmd_wayback
+from tools.redes.arp_scan import cmd_arp_scan
+# Tools propias nuevas (web y red local)
+from tools.web.cors_check import cmd_cors
+from tools.web.csp_cookies import cmd_csp_cookies
+from tools.web.open_redirect import cmd_open_redirect
+from tools.web.clickjacking import cmd_clickjacking
+from tools.web.subdomain_takeover import cmd_subdomain_takeover
+from tools.redes.lan_discovery import cmd_lan_discovery
+from tools.redes.service_banner import cmd_service_banner
+# Mantenimiento (infra): inicio guiado, estado y actualización de herramientas externas
+from tools.mantenimiento.inicio import cmd_start
+from tools.mantenimiento.actualizador import cmd_herramientas, cmd_actualizar
 from tools import report
 
 # Inicializa colorama
@@ -43,10 +56,14 @@ BANNER = r"""
 """
 
 @click.group()
+@click.version_option(VERSION, '-V', '--version', prog_name='0ctopus',
+                      message='0ctopus v%(version)s — Underc0de')
 def cli():
     """0ctopus: Navaja Suiza de seguridad informática"""
     init_color()
     click.echo(Fore.GREEN + BANNER)
+    click.echo(Fore.CYAN + f'0ctopus v{VERSION} · Underc0de'.center(60))
+    click.echo()
 
 # Registrar todos los comandos
 cli.add_command(cmd_geoip, name='geoip')
@@ -60,6 +77,16 @@ cli.add_command(cmd_header_analyzer, name='header-analyzer')
 cli.add_command(cmd_hash_identify, name='hash-identify')
 cli.add_command(cmd_wayback, name='wayback-urls')
 cli.add_command(cmd_arp_scan, name='arp-scan')
+cli.add_command(cmd_cors, name='cors-check')
+cli.add_command(cmd_csp_cookies, name='csp-cookies')
+cli.add_command(cmd_open_redirect, name='open-redirect')
+cli.add_command(cmd_clickjacking, name='clickjacking')
+cli.add_command(cmd_subdomain_takeover, name='subdomain-takeover')
+cli.add_command(cmd_lan_discovery, name='lan-discovery')
+cli.add_command(cmd_service_banner, name='service-banner')
+cli.add_command(cmd_start, name='start')
+cli.add_command(cmd_herramientas, name='herramientas')
+cli.add_command(cmd_actualizar, name='actualizar')
 
 @cli.command(name='scan-ports')
 @click.option('--host', 'target_host', default=None, help='Host objetivo (por defecto config.py)')
@@ -267,6 +294,8 @@ def rebuild_index_cmd():
 def show_menu():
     init_color()
     click.echo(Fore.GREEN + BANNER)
+    click.echo(Fore.CYAN + f'0ctopus v{VERSION} · Underc0de'.center(60))
+    click.echo()
     options = [
         ('1', 'scan-ports'),
         ('2', 'vuln-check'),
@@ -284,6 +313,16 @@ def show_menu():
         ('14','hash-identify'),
         ('15','wayback-urls'),
         ('16','arp-scan'),
+        ('17','cors-check'),
+        ('18','csp-cookies'),
+        ('19','open-redirect'),
+        ('20','clickjacking'),
+        ('21','subdomain-takeover'),
+        ('22','lan-discovery'),
+        ('23','service-banner'),
+        ('24','herramientas'),
+        ('25','actualizar'),
+        ('26','start'),
         ('0', 'Salir'),
     ]
     click.echo(Fore.CYAN + "Menú de herramientas disponibles:")
@@ -302,7 +341,8 @@ def show_menu():
 
     # ejecución según comando
     if cmd in ('geoip', 'whois', 'find-admin', 'hash-identify', 'dns-recon',
-               'header-analyzer', 'wayback-urls'):
+               'header-analyzer', 'wayback-urls', 'cors-check', 'csp-cookies',
+               'open-redirect', 'clickjacking', 'subdomain-takeover'):
         prompts = {
             'geoip': "Ingresa la IP a geolocalizar",
             'whois': "Ingresa el dominio para WHOIS",
@@ -311,18 +351,23 @@ def show_menu():
             'dns-recon': "Ingresa el dominio (vacío = config.py)",
             'header-analyzer': "Ingresa la URL (vacío = config.py)",
             'wayback-urls': "Ingresa el dominio (vacío = config.py)",
+            'cors-check': "Ingresa la URL (vacío = config.py)",
+            'csp-cookies': "Ingresa la URL (vacío = config.py)",
+            'open-redirect': "Ingresa la URL (vacío = config.py)",
+            'clickjacking': "Ingresa la URL (vacío = config.py)",
+            'subdomain-takeover': "Ingresa el dominio (vacío = config.py)",
         }
         # Los que admiten valor por defecto desde config.py permiten entrada vacía
-        optional = cmd in ('dns-recon', 'header-analyzer', 'wayback-urls')
+        optional = cmd in ('dns-recon', 'header-analyzer', 'wayback-urls', 'cors-check',
+                           'csp-cookies', 'open-redirect', 'clickjacking', 'subdomain-takeover')
         arg = click.prompt(Fore.MAGENTA + prompts[cmd], default='' if optional else None,
                            show_default=False)
         args = [cmd, arg] if arg else [cmd]
         subprocess.call([sys.executable, sys.argv[0], *args])
 
-    elif cmd in ('wifi-scan', 'wifi-handshake', 'wifi-crack', 'arp-scan'):
-        subprocess.call([sys.executable, sys.argv[0], cmd])
-
     else:
+        # Comandos sin argumento posicional (wifi-*, arp-scan, lan-discovery,
+        # service-banner, herramientas, actualizar)
         subprocess.call([sys.executable, sys.argv[0], cmd])
 
 if __name__ == '__main__':

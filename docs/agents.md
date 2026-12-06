@@ -2,29 +2,54 @@
 
 ![Arquitectura](assets/architecture.svg)
 
-0ctopus incluye una capa de **agentes y skills** para Claude Code (`.claude/`) que permite orquestar evaluaciones completas con lenguaje natural.
+0ctopus incluye un **framework de orquestación de agentes** para Claude Code (`.claude/`) que conduce
+auditorías **autorizadas** con lenguaje natural, de forma ordenada y trazable. Documentación completa
+en [`../marco/`](../marco/).
 
 ## Roles
 
-- **Orquestador** — `pentest-orchestrator`: planifica la evaluación, confirma alcance/autorización y delega en los especialistas; al final invoca al redactor.
-- **Especialistas base** (usan la CLI de 0ctopus): `recon-specialist`, `web-specialist`, `network-specialist`, `wireless-specialist`.
-- **300+ especialistas avanzados** por dominio (ver catálogo completo en [`../.claude/agents/README.md`](../.claude/agents/README.md)).
-- **Redactor** — `report-writer`: consolida los hallazgos en reportes HTML dentro de `output/`.
+- **Orquestador** — `orquestador-auditoria`: confirma alcance/autorización, planifica y delega.
+- **Líderes de equipo** — `agente-lider-recon`, `agente-lider-red`, `agente-lider-web`,
+  `agente-lider-infra`: cada uno coordina a su escuadrón de especialistas y consolida su parte.
+  Así los agentes **colaboran** en un reporte completo (ver [`../marco/TRABAJO-EN-EQUIPO.md`](../marco/TRABAJO-EN-EQUIPO.md)).
+- **Centinela** — `centinela-alcance`: valida la autorización antes de cualquier acción activa.
+- **Especialistas** — por dominio (ver catálogo en [`../.claude/agents/README.md`](../.claude/agents/README.md)).
+- **Triage y reporte** — `agente-priorizacion-hallazgos` y `agente-reporte`: priorizan y consolidan en `output/`.
+
+**118 agentes** y **14 skills** en total.
 
 ## Dominios cubiertos
 
-Web/API · Autenticación/Identidad · Mobile (Android/iOS/RN/Flutter) · Streaming/Medios (DRM, HLS/DASH, RTMP) · Cloud/Contenedores (AWS/Azure/GCP, K8s, Docker, IaC) · DevSecOps/CI-CD · Red/Infra · Active Directory/Windows/Linux/macOS · Wireless/RF/IoT/Hardware (WiFi, BLE, Zigbee, LoRa, UART/JTAG/SPI) · ICS/SCADA/OT (Modbus, DNP3, BACnet, OPC-UA) · Médico (DICOM/HL7-FHIR) · Automotriz (CAN/OBD-II) · Avionica/Marítimo (ADS-B/AIS) · Blockchain/Web3 · IA/ML/LLM · Bases de datos · Mensajería/Colas · VoIP/Telecom · Periféricos · Vigilancia/CCTV · Gaming/VR · Wearables/Smart Home · Fintech/POS · Forense/DFIR · Threat Intel/OSINT · Red Team · Compliance/Gobierno · Cripto · Secure Code/SAST.
+Reconocimiento/OSINT · Red e infraestructura · **Red local (LAN)** · Escaneo de servidores
+(puertos/servicios/versiones/CVE) · **Web — OWASP Top 10 + 50 vulnerabilidades conocidas**
+(inyección, XSS, auth/acceso, exposición, API/GraphQL, etc.) · **CMS/plataformas** (WordPress,
+Joomla, Drupal, Magento, PrestaShop, Shopify, Salesforce) · Configuración/Hardening (SSH, SO, bbdd) ·
+Nube/Contenedores (AWS/Azure/GCP, Kubernetes, Docker, IaC) · Dependencias/Código (SCA, SAST, SBOM,
+secretos) · Criptografía/Credenciales · Wireless (WiFi).
 
 ## Skills
 
-En `.claude/skills/` hay skills de dominio (metodología + uso de tools): `recon`, `web-audit`, `network-scan`, `wifi-audit`, `mobile-audit`, `cloud-audit`, `streaming-audit`, `reporting`, y una skill por cada familia avanzada (iot-hardware, ics-ot, automotive-security, blockchain-web3, ai-llm-security, forensics-dfir, red-team, compliance-governance, etc.).
+En `.claude/skills/` hay 14 skills de metodología: `autorizacion-alcance`, `reconocimiento`, `osint`,
+`descubrimiento-red`, `auditoria-web`, `owasp-top10`, `auditoria-cms`, `tls-cripto`,
+`hardening-configuracion`, `cloud-contenedores`, `analisis-dependencias`, `auditoria-wifi`,
+`priorizacion-cvss`, `reportes`.
+
+## Herramientas
+
+Los agentes invocan herramientas **propias** (`tools/<categoría>/`) y **externas** (nmap, nuclei,
+sqlmap, …), estas últimas mantenidas al día por el actualizador (`python 0ctopus.py actualizar`).
+Ver [`../marco/HERRAMIENTAS.md`](../marco/HERRAMIENTAS.md).
 
 ## Uso típico
 
 > *"Auditá la seguridad de underc0de.org"*
 
-El orquestador: (1) confirma alcance → (2) recon → (3) web/red en paralelo → (4) `report-writer` consolida → (5) abrís `output/index.html`.
+El orquestador: (1) valida alcance (`centinela-alcance`) → (2) delega en los líderes de equipo
+(recon → red/web/infra en paralelo, cada uno coordinando a su escuadrón) → (3) triage con
+`agente-priorizacion-hallazgos` → (4) `agente-reporte` consolida → (5) abrís `output/index.html`.
+Todo queda registrado en `auditorias/<nombre>/`.
 
 ## Autorización
 
-Todos los agentes trabajan **solo sobre objetivos autorizados**. Las técnicas intrusivas requieren permiso explícito. Ver [security.md](security.md) y `CLAUDE.md`.
+Todos los agentes trabajan **solo sobre objetivos autorizados**. Las técnicas intrusivas requieren
+permiso explícito. Ver [`../marco/AUTORIZACION.md`](../marco/AUTORIZACION.md), [security.md](security.md) y `CLAUDE.md`.

@@ -2,7 +2,7 @@
 
 <p align="center"><img src="assets/0ctopus-logo.png" alt="0ctopus — Underc0de Labs" width="320"></p>
 
-**0ctopus** es la navaja suiza de seguridad de **Underc0de**: una CLI de pentesting en Python, un motor de **reportes HTML** con el estilo de Underc0de y una **capa agéntica** (300+ agentes + skills) para orquestar evaluaciones completas con Claude.
+**0ctopus** es la navaja suiza de seguridad de **Underc0de**: una CLI de pentesting en Python, un motor de **reportes HTML** con el estilo de Underc0de y un **framework de agentes** (118 agentes + 14 skills) para conducir auditorías autorizadas con Claude.
 
 > ⚠️ **Uso autorizado únicamente.** 0ctopus es una herramienta de seguridad ofensiva. Usala solo contra objetivos propios o con permiso explícito. Ver [security.md](security.md).
 
@@ -10,6 +10,7 @@
 
 | Documento | Contenido |
 |-----------|-----------|
+| 👉 [INICIO-RAPIDO.md](INICIO-RAPIDO.md) | **Guía para principiantes: de cero a tu primera auditoría** |
 | [installation.md](installation.md) | Requisitos e instalación (Linux/macOS/Windows) |
 | [usage.md](usage.md) | Uso de la CLI y del menú interactivo |
 | [tools.md](tools.md) | Referencia de todas las herramientas |

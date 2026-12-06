@@ -1,191 +1,59 @@
-# Catálogo de Agentes — 0ctopus
+# Catálogo de agentes — 0ctopus
 
-Flota de **307 agentes** de pentesting, hacking y seguridad para Claude Code. El **orquestador** (`pentest-orchestrator`) coordina y delega; los especialistas ejecutan; `report-writer` consolida los reportes en `output/`.
+**118 agentes** del framework de auditorías autorizadas. El `orquestador-auditoria` coordina y
+delega en **líderes de equipo** por dominio, que arman sus escuadrones; `agente-priorizacion-hallazgos`
+y `agente-reporte` consolidan. Modelo de colaboración: [`../../marco/TRABAJO-EN-EQUIPO.md`](../../marco/TRABAJO-EN-EQUIPO.md).
 
-> ⚠️ Todos trabajan **solo sobre objetivos autorizados**. Ver `CLAUDE.md` para las reglas de alcance y autorización.
+> ⚠️ Todos trabajan **solo sobre objetivos autorizados**. Ver [`../../marco/AUTORIZACION.md`](../../marco/AUTORIZACION.md).
 
-## Coordinación y especialistas base (6)
-`network-specialist` · `pentest-orchestrator` · `recon-specialist` · `report-writer` · `web-specialist` · `wireless-specialist`
+## Coordinación (8)
+- `orquestador-auditoria` — orquestador general.
+- `centinela-alcance` — valida autorización/alcance (fase 0).
+- `agente-lider-recon` · `agente-lider-red` · `agente-lider-web` · `agente-lider-infra` — líderes de equipo.
+- `agente-priorizacion-hallazgos` — triage/CVSS · `agente-reporte` — reporte consolidado.
 
-## AD (2)
-`active-directory-auditor` · `kerberos-attack-tester`
+## Reconocimiento (7)
+`agente-recon-dns` · `agente-enum-subdominios` · `agente-whois` · `agente-wayback` · `agente-geoip` · `agente-osint` · `agente-postura-email`
 
-## AD/Network (1)
-`ldap-enumerator`
+## Red y red local / LAN (12)
+`agente-escaneo-puertos` · `agente-nmap` · `agente-descubrimiento-hosts` · `agente-lan-discovery` · `agente-enum-servicios` · `agente-enum-smb` · `agente-enum-snmp` · `agente-captura-paquetes` · `agente-segmentacion-red` · `agente-lan-vulnerabilidades` · `agente-auditoria-servidor` · `agente-cve`
 
-## API y microservicios (7)
-`api-gateway-tester` · `grpc-security` · `microservices-authz` · `openapi-swagger-auditor` · `service-mesh-security` · `soap-xml-webservice` · `webhook-security`
+## Web — base e infraestructura (10)
+`agente-tecnologias` · `agente-waf` · `agente-cabeceras-http` · `agente-tls-ssl` · `agente-crawling-directorios` · `agente-fuzzing-web` · `agente-paneles-admin` · `agente-superficie-vulns` · `agente-escaneo-plantillas` · `agente-cms`
 
-## Active Directory y Windows (9)
-`adcs-tester` · `applocker-wdac-bypass` · `credential-dumping-detection` · `dpapi-tester` · `gpo-abuse-auditor` · `ntlm-relay-tester` · `uac-privilege-audit` · `windows-persistence-audit` · `wmi-dcom-tester`
+## Web — OWASP Top 10 (10)
+`agente-owasp-a01-control-acceso` · `agente-owasp-a02-fallos-cripto` · `agente-owasp-a03-inyeccion` · `agente-owasp-a04-diseno-inseguro` · `agente-owasp-a05-misconfiguracion` · `agente-owasp-a06-componentes-vulnerables` · `agente-owasp-a07-fallos-autenticacion` · `agente-owasp-a08-integridad` · `agente-owasp-a09-logging-monitoreo` · `agente-owasp-a10-ssrf`
 
-## Autenticacion avanzada (7)
-`account-takeover-tester` · `mfa-bypass-tester` · `oauth-device-flow-tester` · `password-reset-tester` · `scim-provisioning-tester` · `sso-federation-tester` · `webauthn-fido2-tester`
+## Web — inyección (12)
+`agente-sql-injection` · `agente-sql-injection-ciega` · `agente-nosql-injection` · `agente-command-injection` · `agente-ldap-injection` · `agente-xpath-injection` · `agente-ssti` · `agente-xxe` · `agente-crlf-injection` · `agente-host-header-injection` · `agente-deserializacion` · `agente-file-upload`
 
-## Auth (3)
-`oauth2-oidc-tester` · `saml-sso-tester` · `session-management-tester`
+## Web — XSS y lado cliente (12)
+`agente-xss-reflejado` · `agente-xss-almacenado` · `agente-xss-dom` · `agente-csrf` · `agente-cors` · `agente-clickjacking` · `agente-open-redirect` · `agente-request-smuggling` · `agente-cache-poisoning` · `agente-websocket` · `agente-prototype-pollution` · `agente-hpp`
 
-## Automotriz (5)
-`can-bus-tester` · `infotainment-ivi-tester` · `keyless-entry-tester` · `obd2-tester` · `telematics-tcu-tester`
+## Web — autenticación y control de acceso (13)
+`agente-idor` · `agente-path-traversal` · `agente-lfi-rfi` · `agente-auth-sesiones` · `agente-jwt` · `agente-oauth-oidc` · `agente-saml` · `agente-mfa-bypass` · `agente-password-reset` · `agente-enum-usuarios` · `agente-rate-limiting` · `agente-mass-assignment` · `agente-race-condition`
 
-## Avionica, maritimo y espacio (5)
-`acars-tester` · `adsb-aviation-tester` · `ais-maritime-tester` · `nmea-marine-tester` · `satellite-comms-tester`
+## Web — exposición y API (7)
+`agente-exposicion-datos` · `agente-csp-cookies` · `agente-subdomain-takeover` · `agente-graphql` · `agente-api-security` · `agente-business-logic` · `agente-waf-bypass`
 
-## Bases de datos (7)
-`elasticsearch-security-auditor` · `mongodb-security-auditor` · `mssql-security-auditor` · `mysql-security-auditor` · `oracle-db-auditor` · `postgres-security-auditor` · `redis-security-auditor`
+## CMS y plataformas (7)
+`agente-wordpress` · `agente-joomla` · `agente-drupal` · `agente-magento` · `agente-prestashop` · `agente-shopify` · `agente-salesforce`
 
-## Blockchain y Web3 (8)
-`blockchain-node-security` · `bridge-security-auditor` · `defi-protocol-auditor` · `mev-analysis` · `nft-security-tester` · `rust-contract-auditor` · `solidity-contract-auditor` · `wallet-security-tester`
+## Configuración y hardening (4)
+`agente-hardening-ssh` · `agente-config-servidor` · `agente-hardening-so` · `agente-bbdd`
 
-## Cloud (6)
-`aws-security-auditor` · `azure-security-auditor` · `cloud-iam-analyzer` · `gcp-security-auditor` · `s3-storage-bucket-hunter` · `serverless-function-tester`
+## Nube y contenedores (6)
+`agente-postura-cloud` · `agente-buckets` · `agente-kubernetes` · `agente-docker` · `agente-iac` · `agente-config-contenedores`
 
-## Cloud profundo (14)
-`aws-cloudfront-security` · `aws-cognito-security` · `aws-ec2-security` · `aws-lambda-security` · `aws-rds-security` · `azure-aks-security` · `azure-functions-security` · `azure-keyvault-security` · `azure-storage-security` · `cloud-secrets-exposure` · `gcp-bigquery-security` · `gcp-cloud-functions` · `gcp-gke-security` · `multicloud-posture`
+## Dependencias y código (4)
+`agente-dependencias` · `agente-sast` · `agente-sbom` · `agente-fuga-secretos`
 
-## Cloud/Container (1)
-`kubernetes-security-auditor`
+## Criptografía y credenciales (3)
+`agente-identificar-hash` · `agente-cripto` · `agente-cracking-credenciales`
 
-## Cloud/DevSecOps (1)
-`terraform-iac-scanner`
-
-## Compliance y gobierno (7)
-`gdpr-privacy-auditor` · `iso27001-auditor` · `nist-csf-auditor` · `owasp-asvs-auditor` · `pci-dss-auditor` · `soc2-auditor` · `threat-modeling-stride`
-
-## Container (1)
-`docker-container-auditor`
-
-## Contenedores y orquestacion (5)
-`container-escape-tester` · `container-registry-security` · `containerd-runtime-security` · `helm-chart-security` · `openshift-security`
-
-## Criptografia avanzada (4)
-`crypto-implementation-review` · `key-management-auditor` · `password-storage-auditor` · `pki-certificate-auditor`
-
-## Crypto/Network (1)
-`tls-ssl-deep-tester`
-
-## DevSecOps (1)
-`secrets-supplychain-scanner`
-
-## DevSecOps y CI/CD (9)
-`ansible-security` · `cloudformation-security` · `dependency-confusion` · `github-actions-security` · `gitlab-ci-security` · `gitops-argocd-security` · `jenkins-security` · `pulumi-cdk-security` · `sbom-generator`
-
-## Dispositivos medicos (3)
-`dicom-pacs-tester` · `hl7-fhir-tester` · `medical-device-security`
-
-## Email y comunicaciones (3)
-`collab-webhook-tester` · `exchange-security-tester` · `smtp-advanced-tester`
-
-## Fintech y POS (4)
-`atm-security-auditor` · `emv-card-tester` · `payment-gateway-pci` · `pos-terminal-tester`
-
-## Forense y DFIR (10)
-`disk-forensics` · `incident-response` · `log-siem-analysis` · `malware-dynamic-sandbox` · `memory-forensics` · `mobile-cloud-forensics` · `network-forensics` · `sigma-detection-engineer` · `threat-hunting` · `yara-rule-engineer`
-
-## Gaming y VR/AR (3)
-`game-client-rev` · `game-server-tester` · `vr-ar-headset-tester`
-
-## IA, ML y LLM (9)
-`adversarial-ml-tester` · `ai-agent-security` · `ai-model-extraction` · `ai-privacy-pii` · `data-poisoning-tester` · `llm-jailbreak-testing` · `llm-prompt-injection` · `mlops-pipeline-security` · `rag-security-tester`
-
-## ICS SCADA y OT (9)
-`bacnet-tester` · `dnp3-tester` · `ethernetip-cip-tester` · `hmi-scada-security` · `iec61850-tester` · `modbus-tester` · `opc-ua-tester` · `plc-security-auditor` · `s7comm-siemens-tester`
-
-## IoT (1)
-`iot-firmware-analyzer`
-
-## IoT y hardware (14)
-`bootloader-security` · `fault-injection-assessment` · `firmware-emulation` · `hardware-sidechannel-assessment` · `hsm-auditor` · `i2c-bus-tester` · `iot-cloud-integration` · `jtag-swd-tester` · `rtos-security` · `secure-boot-auditor` · `spi-flash-dump` · `tpm-auditor` · `uart-debug-tester` · `usb-attack-surface`
-
-## Linux (1)
-`linux-privesc-auditor`
-
-## Linux y Unix (5)
-`kernel-module-auditor` · `pam-config-auditor` · `selinux-apparmor-auditor` · `sudo-polkit-auditor` · `systemd-security-auditor`
-
-## Malware/DFIR (1)
-`malware-static-analyzer`
-
-## Mensajeria y colas (4)
-`amqp-nats-tester` · `kafka-security-auditor` · `mqtt-broker-tester` · `rabbitmq-security-auditor`
-
-## Mobile (8)
-`android-apk-analyzer` · `flutter-app-analyzer` · `ios-ipa-analyzer` · `mobile-deeplink-tester` · `mobile-frida-dynamic` · `mobile-insecure-storage` · `mobile-mitm-network` · `react-native-analyzer`
-
-## Mobile avanzado (12)
-`android-intent-fuzzer` · `android-native-lib` · `android-runtime-tester` · `flutter-reactnative-deep` · `ios-keychain-storage` · `ios-runtime-tester` · `ios-url-scheme-tester` · `mobile-app-updates` · `mobile-biometric-tester` · `mobile-payments-nfc` · `mobile-pinning-bypass` · `mobile-webview-tester`
-
-## Network (5)
-`network-deep-mapper` · `network-segmentation-tester` · `smb-enumerator` · `snmp-enumerator` · `vpn-security-tester`
-
-## Network/Email (1)
-`email-security-tester`
-
-## OSINT (2)
-`metadata-document-analyzer` · `osint-corporate-recon`
-
-## Perifericos (3)
-`mfp-scanner-tester` · `network-printer-tester` · `usb-peripheral-audit`
-
-## Red avanzada (12)
-`dhcp-attacks-tester` · `dns-rebinding-tester` · `dns-tunneling-tester` · `firewall-waf-tester` · `ftp-tftp-tester` · `ipv6-security-tester` · `layer2-mitm-tester` · `network-dos-resilience` · `ntp-security-tester` · `proxy-socks-tester` · `rdp-security-tester` · `ssh-hardening-auditor`
-
-## Red team y post-explotacion (7)
-`edr-detection-testing` · `exfiltration-simulation` · `lateral-movement-auditor` · `persistence-auditor` · `physical-social-assessment` · `privilege-escalation-chains` · `red-team-planner`
-
-## Reversing (1)
-`binary-reverse-engineer`
-
-## Reversing/AppSec (1)
-`fuzzing-specialist`
-
-## Secure code y SAST (5)
-`code-review-security` · `sast-backend-languages` · `sast-c-cpp` · `sast-dotnet` · `sast-web-languages`
-
-## Social (1)
-`phishing-campaign-simulator`
-
-## Streaming (5)
-`drm-security-analyzer` · `hls-dash-streaming-tester` · `media-cdn-tester` · `rtmp-rtsp-stream-tester` · `video-watermark-analyzer`
-
-## Streaming y medios avanzado (6)
-`audio-streaming-tester` · `chromecast-dlna-tester` · `hdcp-hdmi-tester` · `iptv-middleware-tester` · `smart-tv-app-tester` · `widevine-cdm-analyzer`
-
-## Threat intel y OSINT (5)
-`brand-domain-monitor` · `dark-web-monitor` · `leak-credential-monitor` · `social-media-osint` · `threat-intel-analyst`
-
-## Vigilancia y CCTV (3)
-`access-control-physical` · `ip-camera-onvif-tester` · `nvr-dvr-tester`
-
-## VoIP y telecom (4)
-`asterisk-freepbx-tester` · `sip-pbx-tester` · `sms-gateway-tester` · `voip-fraud-detection`
-
-## Wearables y smart home (4)
-`home-automation-hub-tester` · `smart-lock-tester` · `smart-speaker-tester` · `smartwatch-tester`
-
-## Web (9)
-`access-control-idor` · `cors-misconfig-tester` · `csrf-tester` · `file-upload-tester` · `sql-injection-specialist` · `ssrf-specialist` · `web-owasp-top10` · `xss-specialist` · `xxe-injection-tester`
-
-## Web avanzado (14)
-`business-logic-tester` · `clickjacking-ui-redress` · `command-injection` · `http-request-smuggling` · `ldap-injection` · `nosql-injection` · `open-redirect` · `prototype-pollution` · `race-condition-tester` · `rate-limit-bypass` · `server-side-template-injection` · `web-cache-poisoning` · `web3-frontend-security` · `websocket-security`
-
-## Web/API (2)
-`api-rest-security` · `graphql-security`
-
-## Web/Auth (1)
-`jwt-token-tester`
-
-## Windows (1)
-`windows-privesc-auditor`
-
-## Wireless y RF avanzado (12)
-`ble-mesh-tester` · `bluetooth-classic-tester` · `gps-gnss-spoofing-detection` · `gsm-2g-tester` · `lorawan-tester` · `lte-5g-tester` · `wifi-eviltwin-detection` · `wifi-pmkid-tester` · `wifi-wpa3-tester` · `wifi-wps-tester` · `zigbee-tester` · `zwave-tester`
-
-## Wireless/RF (3)
-`bluetooth-ble-tester` · `rfid-nfc-tester` · `sdr-rf-analyzer`
-
-## macOS (3)
-`macos-gatekeeper-tester` · `macos-persistence-audit` · `macos-tcc-auditor`
+## Wireless (2)
+`agente-wifi` · `agente-wifi-pmkid`
 
 ---
-**Total: 307 agentes.** Skills de dominio en `.claude/skills/`.
+**Total: 118 agentes.** Skills de dominio en [`../skills/`](../skills/). Cómo agregar uno:
+[`../../marco/AGREGAR-AGENTES.md`](../../marco/AGREGAR-AGENTES.md).

@@ -4,174 +4,221 @@
 
 [![GitHub Repo](https://img.shields.io/badge/Repo-0ctopus-blue)](https://github.com/underc0delabs/0ctopus)
 
-**0ctopus** es una navaja suiza de seguridad informática desarrollada por Underc0de Labs. Proporciona varias herramientas de pentesting y análisis a través de un menú interactivo o comandos directos.
+**0ctopus** es la navaja suiza de seguridad de **Underc0de**: un **framework de agentes para Claude**
+que conduce **auditorías de seguridad autorizadas** de punta a punta, apoyado en una CLI de
+herramientas en Python y un arsenal de **295 herramientas** (estilo Kali) siempre al día.
+
+> **0ctopus se maneja 100% por prompts de Claude.** No necesitás escribir comandos de consola: le
+> pedís qué querés auditar en lenguaje natural, un **orquestador** te guía con preguntas y coordina
+> a un equipo de **118 agentes especializados** que ejecutan las herramientas y arman un **reporte
+> con la marca de Underc0de**. Hasta la instalación de herramientas se la pedís a Claude.
+
+> ### 👉 ¿Primera vez? Empezá por la **[Guía de inicio rápido para principiantes](docs/INICIO-RAPIDO.md)**
+> Te lleva de cero (instalar Python, descargar el proyecto) hasta tu primera auditoría, paso a paso.
 
 ---
 
-## 🔧 Características
+## 🧠 ¿Cómo funciona? (en 1 minuto)
 
-- Escaneo de puertos avanzado con detección de servicios y versiones.
-- Enumeración de subdominios (incluyendo crt.sh y wordlist local).
-- Crawling de directorios internos con salida formateada.
-- Chequeo rápido de vulnerabilidades en URL base.
-- Captura de paquetes de red (exporta .pcap).
-- Geolocalización de direcciones IP.
-- Consultas WHOIS de dominios.
-- Búsqueda de paneles de administración.
-- Escaneo de redes WiFi, captura de handshakes y cracking de handshakes.
-- Reconocimiento DNS (A/AAAA/MX/NS/TXT/CNAME/SOA).
-- Análisis de cabeceras de seguridad HTTP.
-- Identificación del tipo de hash.
-- URLs históricas desde el Wayback Machine.
-- Descubrimiento de hosts en la red local (ARP scan).
-- Menú interactivo para elegir funcionalidad.
+- **Vos** le escribís a Claude, en lenguaje natural, qué querés revisar.
+- El **orquestador** (`orquestador-auditoria`) te hace preguntas (¿web? ¿servidor? ¿red local?
+  ¿nube? …), confirma que el objetivo esté **autorizado**, y **delega** en los agentes correctos.
+- Los **agentes** colaboran en equipo, ejecutan las herramientas (propias y externas) y dejan los
+  hallazgos y los **reportes HTML** en `output/`.
+- `0ctopus.py` es el **motor**: lo ejecutan los agentes por detrás (`python 0ctopus.py ...`). No
+  necesitás usarlo a mano, aunque podés (ver [Uso avanzado](#-uso-avanzado-cli-el-motor)).
 
 ---
 
-## 📦 Instalación
+## 🚀 Puesta en marcha
 
-1. Clonar el repositorio:
-   ```bash
-   git clone https://github.com/underc0delabs/0ctopus.git
-   cd 0ctopus
-   ```
-2. Crear y activar un entorno virtual (opcional, pero recomendado):
-   ```bash
-   python3 -m venv env
-   source env/bin/activate    # Linux/macOS
-   env\\Scripts\\activate     # Windows
-   ```
-3. Instalar dependencias:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 1. Traé el proyecto (único paso por consola, una sola vez)
 
-**Requisitos adicionales en Windows**:
-- Instalar **Npcap** en modo "WinPcap Compatible Mode" desde https://nmap.org/npcap
-- Ejecutar la terminal **como Administrador** para permitir la captura de paquetes.
-
----
-
-## ⚙️ Configuración
-
-Antes de ejecutar cualquier comando, edita el archivo `config.py` definiendo:
-
-```python
-HOST = "dominio.com"         # Host objetivo para escaneos y enumeraciones
-URL_BASE = "https://.../"   # URL base para crawling y chequeo de vulnerabilidades
-```
-
----
-
-## 🚀 Uso
-
-### Menú interactivo
-
-Sin argumentos, muestra el menú:
 ```bash
-python 0ctopus.py
+git clone https://github.com/underc0delabs/0ctopus.git
+cd 0ctopus
 ```
 
-### Comandos directos
+> ¿No tenés Python o Git? Seguí la **[Guía de inicio rápido para principiantes](docs/INICIO-RAPIDO.md)**.
 
-| Opción               | Descripción                                                      |
-|----------------------|------------------------------------------------------------------|
-| `scan-ports`         | Escaneo de puertos avanzado (salida en `output/port_scan-<HOST>.txt`) |
-| `vuln-check`         | Chequeo de vulnerabilidades (salida en `output/vuln_check-<HOST>.txt`) |
-| `enum-subdomains`    | Enumeración de subdominios (`output/subdomains-<HOST>.txt`)      |
-| `dirb`               | Crawling de directorios internos (`output/dirb_scan-<HOST>.txt`) |
-|                      | - `--max-depth N` Profundidad máxima (por defecto 2)             |
-|                      | - `--verbose`     Muestra progreso en consola                   |
-| `sniff-packets`      | Captura paquetes de red en `.pcap` (`output/packets-<HOST>.pcap`)|
-|                      | - `--interface` Interfaz de captura · `--count` Nº paquetes · `--timeout` Segundos |
-| `geoip <IP>`         | Geolocaliza una dirección IP                                     |
-| `whois <dominio>`    | Consulta WHOIS de un dominio                                     |
-| `find-admin <URL>`   | Busca paneles de administración en la URL base                   |
-| `wifi-scan`          | Escanea redes WiFi cercanas                                      |
-| `wifi-handshake`     | Captura un handshake WiFi                                        |
-| `wifi-crack`         | Intenta crackear un handshake capturado                          |
-| `dns-recon [dominio]`| Registros DNS A/AAAA/MX/NS/TXT/CNAME/SOA (dominio opcional, usa `config.py`) |
-| `header-analyzer [url]` | Audita cabeceras de seguridad HTTP (URL opcional, usa `config.py`) |
-| `hash-identify <hash>` | Identifica el tipo probable de un hash                        |
-| `wayback-urls [dominio]`| URLs históricas desde el Wayback Machine (`--limit N`)        |
-| `arp-scan`           | Descubre hosts en la LAN (`--network CIDR`, `--timeout N`)       |
+### 2. Abrí el proyecto en Claude Code y pedile que instale
 
-**Ejemplo:**
-```bash
-python 0ctopus.py dirb --max-depth 3 --verbose
+A partir de acá, **todo por prompts**. Para instalar y actualizar las herramientas, pedíselo a Claude:
+
 ```
+Instalá 0ctopus y todas las herramientas de seguridad.
+```
+```
+¿Qué herramientas tengo instaladas? ¿Falta alguna?
+```
+
+Claude ejecuta el instalador y el actualizador por vos (el agente `agente-entorno` se encarga).
 
 ---
 
-## 📂 Salida
+## 💬 Uso con Claude (100% por prompts)
 
-Todos los resultados se guardan en la carpeta `output/`. Los nombres de archivo incluyen el comando y el `HOST` configurado.
+Le pedís lo que querés auditar, en lenguaje natural. El orquestador se encarga del resto —
+**no escribís comandos**.
 
-### 📊 Reportes HTML y dashboard
+**Ejemplos de prompts:**
 
-Además de los archivos de texto/JSON/PCAP, **cada ejecución genera un reporte HTML** con el estilo visual de Underc0de:
+```
+Auditá la seguridad de underc0de.org (tengo autorización).
+```
+```
+Quiero revisar una web montada en WordPress: https://cliente.com
+```
+```
+Escaneá este servidor: puertos, servicios, versiones y CVE. IP 203.0.113.10 (autorizado).
+```
+```
+Revisá la seguridad de mi red local.
+```
+```
+Analizá las dependencias y busca secretos en este repositorio.
+```
+
+El orquestador va a:
+1. **Preguntarte** qué tipo de proyecto es (web, servidor, red local, nube, código, WiFi…),
+   el objetivo y si está autorizado.
+2. **Derivarte** al equipo correcto (líderes de recon / red / web / infraestructura).
+3. Coordinar a los especialistas (que **colaboran** entre sí) y **consolidar** un reporte completo.
+4. Dejarte todo en `output/index.html` (dashboard) y en `auditorias/<nombre>/`.
+
+> El equipo web, por ejemplo, cubre el **OWASP Top 10 + 50 vulnerabilidades web conocidas** y los
+> CMS/plataformas más usados (WordPress, Joomla, Drupal, Magento, PrestaShop, Shopify, Salesforce).
+
+### Preparar una auditoría trazable (opcional pero recomendado)
+
+También por prompt:
+
+```
+Empecemos una auditoría para el cliente X. Creá la carpeta y ayudame a definir el alcance.
+```
+
+Claude crea `auditorias/<nombre>/` y te ayuda a completar el `ALCANCE.md`. Así queda **registro versionado**
+de alcance, hallazgos y reporte.
+
+---
+
+## 🧰 El arsenal (295 herramientas, estilo Kali)
+
+0ctopus distingue dos capas:
+
+1. **Herramientas propias** (`tools/<categoría>/*.py`): Python, por tipo de testing.
+2. **Herramientas externas** (nmap, nuclei, sqlmap, metasploit, hashcat, aircrack-ng, bettercap,
+   impacket, radare2, volatility3, frida…): **no se bundlean** en el repo (envejecerían). Se
+   **invocan** del sistema y las mantiene al día el **actualizador**.
+
+Las gestionás **por prompt** (Claude ejecuta el actualizador por vos):
+
+```
+Actualizá todas las herramientas de seguridad.
+Instalá solo nmap y nuclei.
+¿Qué herramientas web tengo disponibles?
+```
+
+Cubre: recon/OSINT, redes y **red local (LAN)**, web/OWASP, passwords/cracking, wireless,
+sniffing/MITM, explotación, post-explotación/Active Directory, reversing, forense/DFIR, mobile,
+fuzzing, hardware/RF/IoT, nube/contenedores y análisis de código. Manifiesto en
+[`tools/mantenimiento/herramientas.py`](tools/mantenimiento/herramientas.py).
+
+---
+
+## 📊 Reportes con la marca de Underc0de
+
+Cada escaneo genera un **reporte HTML** con el estilo "acid lab" de Underc0de en `output/`:
 
 ```
 output/
-├── index.html          ← Dashboard general (abrir en el navegador)
-├── reports.json        ← Manifiesto de todos los reportes
-└── reports/
-    ├── scan-ports-underc0de.org-20260101_120000.html
-    ├── whois-underc0de.org-20260101_120500.html
-    └── ...
+├── index.html       ← Dashboard general (abrir en el navegador)
+├── reports.json     ← Manifiesto de reportes
+└── reports/         ← Un HTML por reporte
 ```
 
-- **`output/index.html`** es un **dashboard** con métricas globales (total de reportes, herramientas usadas, objetivo principal, último escaneo), buscador y filtros por herramienta, y un listado enlazado a cada reporte.
-- Cada herramienta produce **un HTML individual** con tarjetas de métricas, tablas con estados coloreados, datos clave-valor y la salida en crudo.
-
-> Abrí `output/index.html` en tu navegador para navegar todos los reportes.
-
-Los reportes usan la estética **"acid lab"** de Underc0de: fondo negro con grilla y **scanlines CRT**, glow neón celeste, tipografía **Pixelify Sans** (HUD) + monospace, cabecera tipo terminal (`root@underc0de:~/0ctopus#`), cursor parpadeante y badges de severidad con glow.
+El reporte **consolidado** de la auditoría (resumen ejecutivo + hallazgos priorizados por severidad)
+lo arma el `agente-reporte`. Abrí **`output/index.html`** para navegar todo.
 
 ---
 
-## 🤖 Uso agéntico con Claude
+## 🔭 Uso avanzado: CLI (el motor, opcional)
 
-0ctopus incluye una capa de **agentes y skills** para Claude Code (`.claude/`), que permite orquestar evaluaciones completas. **307 agentes** y **43 skills**.
+> No lo necesitás: **es exactamente lo que Claude ejecuta por detrás** cuando le hablás. Se
+> documenta para quien quiera correr algo puntual a mano.
 
-- **Orquestador**: `pentest-orchestrator` planifica y delega.
-- **Especialistas base**: `recon-specialist`, `web-specialist`, `network-specialist`, `wireless-specialist` (usan la CLI de 0ctopus).
-- **300+ especialistas avanzados** por dominio: web/API, auth, mobile (Android/iOS/RN/Flutter), streaming/medios (DRM, HLS/DASH, RTMP), cloud/contenedores (AWS/Azure/GCP, K8s, Docker, IaC), DevSecOps/CI-CD, red/infra, Active Directory/Windows/Linux/macOS, wireless/RF/IoT/hardware (WiFi, BLE, Zigbee, LoRa, UART/JTAG/SPI), ICS/SCADA/OT (Modbus, DNP3, BACnet, OPC-UA), médico (DICOM/HL7-FHIR), automotriz (CAN/OBD-II), avionica/marítimo (ADS-B/AIS), blockchain/Web3, IA/ML/LLM, bases de datos, mensajería/colas, VoIP, periféricos, vigilancia, gaming/VR, wearables/smart home, fintech/POS, forense/DFIR, threat intel/OSINT, red team, compliance, cripto y secure code/SAST. Catálogo completo en `.claude/agents/README.md`.
-- **Redactor**: `report-writer` consolida los hallazgos en `output/`.
-- **Skills** (`.claude/skills/`): una por dominio (`recon`, `web-audit`, `mobile-audit`, `cloud-audit`, `iot-hardware`, `ics-ot`, `blockchain-web3`, `ai-llm-security`, `forensics-dfir`, `red-team`, `compliance-governance`, `reporting`, etc.).
+```bash
+python 0ctopus.py                      # menú interactivo
+python 0ctopus.py start                # guía de inicio
+python 0ctopus.py scan-ports --host ejemplo.org
+python 0ctopus.py dns-recon ejemplo.org
+```
 
-**Ejemplo:** pedile a Claude *"auditá la seguridad de underc0de.org"* y el orquestador coordina recon → web/red → reporte, dejando todo en `output/`.
+| Comando | Qué hace |
+|---------|----------|
+| `start` | Guía de inicio paso a paso |
+| `herramientas` / `actualizar` | Estado y actualización del arsenal |
+| `scan-ports` · `arp-scan` · `lan-discovery` · `service-banner` · `sniff-packets` | Red / LAN |
+| `dns-recon` · `enum-subdomains` · `whois` · `geoip` · `wayback-urls` | Reconocimiento |
+| `vuln-check` · `header-analyzer` · `dirb` · `find-admin` | Web |
+| `cors-check` · `csp-cookies` · `open-redirect` · `clickjacking` · `subdomain-takeover` | Web |
+| `hash-identify` | Cripto |
+| `wifi-scan` · `wifi-handshake` · `wifi-crack` | Wireless |
+| `report-build` · `rebuild-index` | Reportes |
 
-> ⚠️ Usar **solo contra objetivos autorizados**. Ver `CLAUDE.md` y `docs/security.md`.
+Lista completa en [`docs/tools.md`](docs/tools.md). Objetivo por defecto en `config.py`.
+
+---
+
+## 📁 Estructura del proyecto
+
+```
+0ctopus/
+├─ 0ctopus.py          Motor/CLI (lo ejecutan los agentes)
+├─ config.py           Objetivo por defecto
+├─ tools/              Herramientas propias (reconocimiento/redes/web/wireless/cripto) + mantenimiento
+├─ .claude/
+│  ├─ agents/          Orquestador + líderes + 118 agentes
+│  └─ skills/          14 habilidades por dominio
+├─ marco/              Documentación del framework (arquitectura, flujo, autorización, equipo…)
+├─ auditorias/         Trazabilidad por auditoría
+├─ scripts/            Instaladores
+├─ output/             Reportes HTML + dashboard (ignorado por git)
+└─ docs/               Documentación de usuario (web, PDF, markdown)
+```
 
 ---
 
 ## 📚 Documentación
 
-La carpeta [`docs/`](docs/) contiene documentación completa en varios formatos:
+- **Framework** (para entender y extender la capa de agentes): [`marco/`](marco/) — empezá por
+  [`marco/README.md`](marco/README.md).
+- **Usuario** (CLI, reportes, FAQ): [`docs/`](docs/) — portal web en [`docs/index.html`](docs/index.html).
+- **Guía para Claude**: [`CLAUDE.md`](CLAUDE.md).
+- **Cómo extender**: [`CONTRIBUTING.md`](CONTRIBUTING.md),
+  [`marco/AGREGAR-AGENTES.md`](marco/AGREGAR-AGENTES.md),
+  [`marco/AGREGAR-HABILIDADES.md`](marco/AGREGAR-HABILIDADES.md).
 
-- 🌐 **Web**: [`docs/index.html`](docs/index.html) — portal de documentación (estilo Underc0de).
-- 📄 **PDF**: [`docs/0ctopus-cheatsheet.pdf`](docs/0ctopus-cheatsheet.pdf) — manual/cheatsheet imprimible.
-- 🖼️ **Imágenes**: `docs/assets/` — banner (SVG/PNG), logo y diagrama de arquitectura.
-- 📝 **Markdown**: instalación, uso, herramientas, reportes, agentes, arquitectura, seguridad y FAQ.
+---
 
-Índice en [`docs/README.md`](docs/README.md).
+## ⚠️ Autorización y uso responsable
+
+0ctopus es una herramienta de seguridad **ofensiva usada con fines defensivos**. Usala **solo sobre
+objetivos autorizados** (infraestructura propia o con permiso explícito por escrito). Las técnicas
+intrusivas requieren permiso expreso. Ver [`marco/AUTORIZACION.md`](marco/AUTORIZACION.md) y
+[`CLAUDE.md`](CLAUDE.md).
 
 ---
 
-## 🤝 Contribuyendo
+## 🤝 Contribuir
 
-1. Hacer fork del proyecto.
-2. Crear una rama (`git checkout -b feature/nueva-herramienta`).
-3. Realizar cambios y probar.
-4. Abrir un Pull Request describiendo la funcionalidad.
-
----
+Ver [`CONTRIBUTING.md`](CONTRIBUTING.md). En resumen: fork → rama → cambios probados → PR.
 
 ## 📄 Licencia
 
-Este proyecto está bajo licencia MIT. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+**Licencia comercial / propietaria** — uso bajo **suscripción**. No es software libre.
+Ver [LICENSE](LICENSE) y [EULA.md](EULA.md). Consultas: underc0de.org
 
 ---
 
-> Desarrollado por Underc0de.
+> Desarrollado por **Underc0de** — *La casa de los informáticos*.

@@ -1,60 +1,84 @@
 # 0ctopus — Guía para Claude
 
-**0ctopus** es la navaja suiza de seguridad de **Underc0de**: una CLI en Python con herramientas de pentesting + una capa **agéntica** (agentes y skills de Claude Code) para orquestar evaluaciones completas.
+**0ctopus** es la navaja suiza de seguridad de **Underc0de**: una CLI de herramientas en Python +
+un **framework de orquestación de agentes** para conducir **auditorías autorizadas** de forma
+ordenada y trazable.
 
 ## ⚠️ Autorización y alcance (SIEMPRE)
 
-0ctopus es una herramienta de seguridad **ofensiva**. Antes de ejecutar cualquier herramienta activa:
-- Confirmá que el objetivo está **dentro de un alcance autorizado**.
-- Objetivo por defecto: el de `config.py` (`underc0de.org`, infraestructura propia).
-- Cualquier otro objetivo requiere **confirmación explícita de autorización** del usuario.
-- Técnicas intrusivas (fuerza bruta, captura de handshakes, cracking, exfiltración) solo con permiso expreso.
-- Ante un objetivo que parezca de un tercero sin autorización: **detenerse y preguntar**.
-- Marco de trabajo: pentesting autorizado, CTF, investigación y **defensa**. No facilitar uso malicioso.
+0ctopus es una herramienta **ofensiva usada con fines defensivos**. Antes de ejecutar cualquier
+herramienta activa:
+- Confirmá que el objetivo está **dentro de un alcance autorizado** (`auditorias/<n>/ALCANCE.md`).
+- Objetivo por defecto: el de `config.py` (`underc0de.org`). Otro objetivo requiere **autorización explícita**.
+- Técnicas intrusivas (fuerza bruta, cracking, explotación, captura de handshakes) solo con **permiso expreso**.
+- Ante un objetivo de un tercero sin autorización: **detenerse y preguntar**.
+- Política completa: [`marco/AUTORIZACION.md`](marco/AUTORIZACION.md).
+
+## Estructura del repositorio
+
+```
+0ctopus.py            CLI (menú + comandos + actualizador)
+config.py             objetivo por defecto
+tools/                herramientas propias por tipo de testing
+  reconocimiento/ · redes/ · web/ · wireless/ · cripto/
+  mantenimiento/      actualizador + manifiesto de herramientas externas
+  report.py           motor de reportes de marca (compartido)
+.claude/agents/       orquestador + líderes + 118 agentes
+.claude/skills/       14 habilidades por dominio
+marco/                documentación del framework
+auditorias/           trazabilidad por auditoría (versionada)
+output/               HTML de marca + dashboard (ignorado por git)
+scripts/              instaladores
+docs/                 documentación de usuario
+```
 
 ## Ejecutar herramientas (CLI)
 
-Desde la raíz del proyecto:
+Desde la raíz: `python 0ctopus.py <comando> [opciones]`
 
-```bash
-python 0ctopus.py <comando> [opciones]
-```
+- Recon: `dns-recon <dominio>` · `enum-subdomains --domain <d>` · `whois <d>` · `wayback-urls <d>` · `geoip <ip>`
+- Red/LAN: `scan-ports --host <h>` · `arp-scan` · `lan-discovery` · `service-banner <h>` · `sniff-packets`
+- Web: `header-analyzer <url>` · `dirb --url <url>` · `find-admin <url>` · `vuln-check --url <url>` ·
+  `cors-check <url>` · `csp-cookies <url>` · `open-redirect <url>` · `clickjacking <url>` · `subdomain-takeover <d>`
+- Cripto: `hash-identify <hash>`  · Wireless: `wifi-scan` · `wifi-handshake` · `wifi-crack`
+- Reportes: `report-build <archivo.json>` · `rebuild-index`
+- Mantenimiento: `herramientas` (estado) · `actualizar [--repo --python --externas --solo a,b]`
 
-Comandos con objetivo por argumento (ideal para uso agéntico):
-- `scan-ports --host <host>`
-- `vuln-check --url <url>`
-- `enum-subdomains --domain <dominio>`
-- `dirb --url <url> [--max-depth N] [--verbose]`
-- `dns-recon <dominio>` · `whois <dominio>` · `geoip <ip>` · `wayback-urls <dominio>`
-- `header-analyzer <url>` · `find-admin <url>` · `hash-identify <hash>`
-- `arp-scan [--network CIDR]` · `sniff-packets` *(requieren privilegios/Npcap)*
-- `wifi-scan` · `wifi-handshake` · `wifi-crack` *(interactivos, requieren hardware)*
+## Dos capas de herramientas
 
-Reportes:
-- `report-build <archivo.json>` — reporte consolidado desde JSON (ver skill `reporting`)
-- `rebuild-index` — regenera el dashboard `output/index.html`
+1. **Propias** (`tools/<categoría>/*.py`): Python, versionadas, por tipo de testing.
+2. **Externas** (nmap, nuclei, sqlmap, …): **no se bundlean**; se invocan del sistema y las mantiene
+   al día el **actualizador** (manifiesto en `tools/mantenimiento/herramientas.py`). Ver
+   [`marco/HERRAMIENTAS.md`](marco/HERRAMIENTAS.md). Un agente invoca la herramienta; no la reimplementa.
 
 ## Reportes HTML
 
-Cada herramienta genera automáticamente un **HTML con el estilo de Underc0de** en `output/reports/`, mantiene el manifiesto `output/reports.json` y regenera el **dashboard** `output/index.html`. El motor es `tools/report.py` (API: `save()`, `build_from_json()`, helpers `table/keyvalue/listing/text/stat`).
+Cada herramienta genera su HTML con el estilo de Underc0de en `output/reports/`, mantiene
+`output/reports.json` y regenera el dashboard `output/index.html`. Motor: `tools/report.py`
+(API: `save()`, `build_from_json()`, `rebuild_index()`, helpers `table/keyvalue/listing/text/stat`).
 
 ## Capa agéntica
 
-Agentes en `.claude/agents/`, skills en `.claude/skills/`.
-
-- **Orquestador**: `pentest-orchestrator` — planifica la evaluación y delega en especialistas, luego en el redactor de reportes.
-- **Especialistas base**: `recon-specialist`, `web-specialist`, `network-specialist`, `wireless-specialist`.
-- **Redactor**: `report-writer` — consolida hallazgos en `output/`.
-- **Especialistas avanzados** (60+): web, API, mobile, streaming, cloud, AD, wireless/RF/IoT, OSINT, reversing, cripto, etc. Ver `.claude/agents/README.md` para el catálogo completo.
-
-Los subagentes usan **skills** (`recon`, `web-audit`, `network-scan`, `wifi-audit`, `mobile-audit`, `cloud-audit`, `streaming-audit`, `reporting`) que documentan la metodología y el uso de las tools.
+- **Orquestador**: `orquestador-auditoria` — verifica alcance, planifica y delega.
+- **Líderes de equipo**: `agente-lider-recon`, `agente-lider-red`, `agente-lider-web`,
+  `agente-lider-infra` — coordinan a su escuadrón y consolidan (ver [`marco/TRABAJO-EN-EQUIPO.md`](marco/TRABAJO-EN-EQUIPO.md)).
+- **Especialistas**: 118 en total por dominio (recon, red/LAN, web — OWASP Top 10 + 50 vulns —,
+  CMS, config/nube, dependencias, cripto, wireless). Catálogo: [`.claude/agents/README.md`](.claude/agents/README.md).
+- **Triage/Reporte**: `agente-priorizacion-hallazgos` → `agente-reporte`.
+- **Skills** (`.claude/skills/`): metodología por dominio (14).
+- Protocolo de handoff y registro de hallazgos: [`marco/PROTOCOLO-COMUNICACION.md`](marco/PROTOCOLO-COMUNICACION.md).
 
 ### Uso típico
-> "Auditá la seguridad de underc0de.org" → el orquestador planifica, delega en recon → web/red en paralelo → report-writer consolida → abrir `output/index.html`.
+> "Auditá la seguridad de underc0de.org" → `orquestador-auditoria` valida alcance (`centinela-alcance`),
+> delega en los líderes (recon → red/web/infra en paralelo), que coordinan a sus equipos; luego
+> triage y reporte. Todo queda en `auditorias/<n>/` y `output/` (abrir `output/index.html`).
 
 ## Convenciones de código
 
-- Cada herramienta vive en `tools/<nombre>.py` y expone un comando `click` (`cmd_*`), registrado en `0ctopus.py` y en el menú.
-- Salida siempre bajo `output/` (está en `.gitignore`: son artefactos de ejecución).
-- Estilo: `click` + `colorama`, mensajes en español con emojis, guardado de reportes TXT/JSON + HTML.
-- Para un reporte HTML desde una herramienta: `from tools import report` y `report.save(...)`.
+- Cada herramienta vive en `tools/<categoría>/<nombre>.py` y expone un comando `click` (`cmd_*`),
+  registrado en `0ctopus.py` y en el menú. `report.py` queda en la raíz de `tools/`.
+- Salida bajo `output/` (en `.gitignore`: artefactos de ejecución).
+- Estilo: `click` + `colorama`, mensajes en español con emojis, reportes TXT/JSON + HTML de marca.
+- Reporte HTML desde una herramienta: `from tools import report` → `report.save(...)`.
+- Agregar agentes/skills: [`marco/AGREGAR-AGENTES.md`](marco/AGREGAR-AGENTES.md) ·
+  [`marco/AGREGAR-HABILIDADES.md`](marco/AGREGAR-HABILIDADES.md).

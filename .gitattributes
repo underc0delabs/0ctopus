@@ -1,0 +1,28 @@
+# Normalización de fin de línea para consistencia entre plataformas.
+* text=auto eol=lf
+
+# Scripts de Windows en CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Scripts POSIX en LF
+*.sh text eol=lf
+
+# Código y documentación en LF
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+
+# Binarios (sin conversión)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pcap binary

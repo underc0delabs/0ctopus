@@ -9,15 +9,16 @@
 ├── 0ctopus.py            # CLI principal (click) + menú interactivo
 ├── config.py             # HOST / URL_BASE por defecto
 ├── requirements.txt
-├── tools/                # Herramientas (una por archivo)
-│   ├── report.py         # Motor de reportes HTML + dashboard
-│   ├── portscanner.py, vuln_check.py, dirb.py, subdomain_enum.py,
-│   ├── packet_sniffer.py, dns_recon.py, whois_lookup.py, ip_geolocator.py,
-│   ├── wayback_urls.py, header_analyzer.py, admin_finder.py, hash_identify.py,
-│   ├── arp_scan.py, wifi_scanner.py, wifi_handshake.py, handshake_crack.py
+├── tools/                # Herramientas propias por tipo de testing
+│   ├── report.py         # Motor de reportes HTML + dashboard (compartido)
+│   ├── reconocimiento/ · redes/ · web/ · wireless/ · cripto/
+│   └── mantenimiento/    # Actualizador + manifiesto de herramientas externas
 ├── .claude/
-│   ├── agents/           # Orquestador + 300+ subagentes + catálogo
-│   └── skills/           # Skills de dominio
+│   ├── agents/           # Orquestador + líderes + 118 agentes + catálogo
+│   └── skills/           # 14 skills de dominio
+├── marco/                # Documentación del framework
+├── auditorias/           # Trazabilidad por auditoría (versionada)
+├── scripts/              # Instaladores
 ├── docs/                 # Esta documentación (md, web, imágenes, PDF)
 └── output/               # Reportes generados (gitignored)
 ```
@@ -31,14 +32,17 @@
 
 ## Flujo agéntico
 
-1. `pentest-orchestrator` planifica y delega (tool `Agent`) en especialistas.
+1. `orquestador-auditoria` valida alcance (`centinela-alcance`), planifica y delega en los **líderes
+   de equipo** (`agente-lider-recon/red/web/infra`), que coordinan a sus especialistas (tool `Agent`).
 2. Cada especialista ejecuta tools de 0ctopus (vía `Bash`) y/o metodología de su `Skill`.
-3. Los reportes individuales caen en `output/reports/`.
-4. `report-writer` consolida todo en un reporte `engagement` con `report-build`.
+3. Los reportes individuales caen en `output/reports/`; los hallazgos, en `auditorias/<n>/hallazgos/`.
+4. `agente-priorizacion-hallazgos` prioriza y `agente-reporte` consolida con `report-build`.
+
+Ver [`../marco/TRABAJO-EN-EQUIPO.md`](../marco/TRABAJO-EN-EQUIPO.md).
 
 ## Principios de diseño
 
-- **Una herramienta = un archivo** en `tools/`, con comando `click` y reporte HTML.
+- **Una herramienta = un archivo** en `tools/<categoría>/`, con comando `click` y reporte HTML.
 - **Salida unificada** en `output/` (gitignored).
 - **Objetivo configurable** por `config.py` o por argumento.
 - **Agentes self-contained** con guard de autorización y referencia a su skill.

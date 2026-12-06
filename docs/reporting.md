@@ -1,6 +1,6 @@
 # Reportes HTML y dashboard
 
-0ctopus genera reportes con el estilo **"acid lab"** de Underc0de: fondo negro con grilla y **scanlines CRT**, glow neón celeste, tipografía **Pixelify Sans** (HUD) + monospace, cabecera tipo terminal y badges de severidad con glow.
+0ctopus genera reportes con el estilo **"acid lab"** de Underc0de: fondo negro con grilla y **scanlines CRT**, glow neón celeste, tipografía legible **Space Grotesk** (títulos) + Roboto (texto) + monospace, cabecera tipo terminal y badges de severidad con glow.
 
 ## Estructura
 
@@ -36,10 +36,10 @@ Helpers de sección: `table(title, headers, rows, status_col)`, `keyvalue(title,
 
 ## Reporte consolidado (uso agéntico)
 
-El agente `report-writer` escribe un JSON y lo convierte en HTML:
+El agente `agente-reporte` escribe un JSON y lo convierte en HTML:
 
 ```bash
-python 0ctopus.py report-build output/engagement.json
+python 0ctopus.py report-build auditorias/<n>/reporte/consolidado.json
 ```
 
 Esquema del JSON:

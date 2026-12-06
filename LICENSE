@@ -1,21 +1,33 @@
-MIT License
+0ctopus — Licencia Comercial / Propietaria
+Copyright (c) 2026 Underc0de. Todos los derechos reservados.
 
-Copyright (c) 2025 Underc0de
+Este software ("0ctopus", el "Software") es propiedad de Underc0de y se distribuye
+ÚNICAMENTE bajo suscripción. No es software libre ni de código abierto.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+CONCESIÓN LIMITADA
+Sujeto a una suscripción vigente y al cumplimiento del Acuerdo de Licencia de Usuario
+Final (ver EULA.md), Underc0de concede al suscriptor una licencia personal,
+intransferible, no exclusiva y revocable para descargar, instalar y usar el Software
+mientras la suscripción esté activa y al día.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+RESTRICCIONES
+Salvo autorización escrita de Underc0de, está prohibido:
+  - redistribuir, publicar, revender, sublicenciar, alquilar o compartir el Software o
+    cualquier versión del mismo, total o parcialmente;
+  - usar el Software sin una suscripción vigente;
+  - eliminar o alterar avisos de copyright, marcas o esta licencia.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+ALCANCE DE USO
+El Software es una herramienta de seguridad ofensiva de uso defensivo. Debe usarse
+EXCLUSIVAMENTE sobre objetivos propios o con autorización expresa por escrito. El mal
+uso es responsabilidad exclusiva de quien lo opera.
+
+HERRAMIENTAS DE TERCEROS
+0ctopus invoca herramientas de terceros con sus propias licencias. Esta licencia cubre
+solo el código de 0ctopus, no dichas herramientas.
+
+SIN GARANTÍA
+EL SOFTWARE SE PROVEE "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO. UNDERC0DE NO SERÁ
+RESPONSABLE POR DAÑOS DERIVADOS DE SU USO.
+
+Condiciones completas en EULA.md. Consultas de licenciamiento: underc0de.org
