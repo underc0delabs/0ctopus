@@ -1,172 +1,187 @@
+<div align="center">
+
+<img src="docs/assets/banner.png" alt="0ctopus — Underc0de" width="820">
+
 # 0ctopus
 
-<p align="center"><img src="docs/assets/0ctopus-logo.png" alt="0ctopus — Underc0de Labs" width="340"></p>
+### 🐙 La navaja suiza de seguridad de Underc0de — auditorías con Claude, por prompts
 
-[![GitHub Repo](https://img.shields.io/badge/Repo-0ctopus-blue)](https://github.com/underc0delabs/0ctopus)
+[![Versión](https://img.shields.io/badge/versión-1.0.0-3CB7EA?style=for-the-badge)](CHANGELOG.md)
+[![Licencia](https://img.shields.io/badge/licencia-comercial-ff4d6d?style=for-the-badge)](LICENSE)
+[![Agentes](https://img.shields.io/badge/agentes-118-3CB7EA?style=for-the-badge)](.claude/agents/README.md)
+[![Herramientas](https://img.shields.io/badge/herramientas-295-7dffb0?style=for-the-badge)](tools/mantenimiento/herramientas.py)
+[![Skills](https://img.shields.io/badge/skills-14-F6B40E?style=for-the-badge)](.claude/skills)
 
-**0ctopus** es la navaja suiza de seguridad de **Underc0de**: un **framework de agentes para Claude**
-que conduce **auditorías de seguridad autorizadas** de punta a punta, apoyado en una CLI de
-herramientas en Python y un arsenal de **295 herramientas** (estilo Kali) siempre al día.
+[![Hecho por Underc0de](https://img.shields.io/badge/hecho%20por-Underc0de-212349?style=flat-square)](https://underc0de.org)
+[![Python](https://img.shields.io/badge/python-3.10+-3DA4DD?style=flat-square)](requirements.txt)
+[![Prompt-first](https://img.shields.io/badge/uso-100%25%20por%20prompts-3CB7EA?style=flat-square)](#-uso-con-claude-100-por-prompts)
+[![OWASP](https://img.shields.io/badge/OWASP-Top%2010%20+%2050%20vulns-ff4d6d?style=flat-square)](.claude/skills/owasp-top10/SKILL.md)
 
-> **0ctopus se maneja 100% por prompts de Claude.** No necesitás escribir comandos de consola: le
-> pedís qué querés auditar en lenguaje natural, un **orquestador** te guía con preguntas y coordina
-> a un equipo de **118 agentes especializados** que ejecutan las herramientas y arman un **reporte
-> con la marca de Underc0de**. Hasta la instalación de herramientas se la pedís a Claude.
+**Le pedís a Claude qué querés auditar, en lenguaje natural, y un equipo de agentes hace el trabajo:
+escanea, analiza y te entrega un informe profesional. Sin escribir comandos.**
 
-> ### 👉 ¿Primera vez? Empezá por la **[Guía de inicio rápido para principiantes](docs/INICIO-RAPIDO.md)**
-> Te lleva de cero (instalar Python, descargar el proyecto) hasta tu primera auditoría, paso a paso.
+[📘 Documentación](https://underc0delabs.github.io/0ctopus/) ·
+[🚀 Inicio rápido](docs/INICIO-RAPIDO.md) ·
+[🤖 Catálogo de agentes](.claude/agents/README.md) ·
+[🧰 Herramientas](marco/HERRAMIENTAS.md) ·
+[🏛️ Framework](marco/README.md)
 
----
-
-## 🧠 ¿Cómo funciona? (en 1 minuto)
-
-- **Vos** le escribís a Claude, en lenguaje natural, qué querés revisar.
-- El **orquestador** (`orquestador-auditoria`) te hace preguntas (¿web? ¿servidor? ¿red local?
-  ¿nube? …), confirma que el objetivo esté **autorizado**, y **delega** en los agentes correctos.
-- Los **agentes** colaboran en equipo, ejecutan las herramientas (propias y externas) y dejan los
-  hallazgos y los **reportes HTML** en `output/`.
-- `0ctopus.py` es el **motor**: lo ejecutan los agentes por detrás (`python 0ctopus.py ...`). No
-  necesitás usarlo a mano, aunque podés (ver [Uso avanzado](#-uso-avanzado-cli-el-motor)).
+</div>
 
 ---
 
-## 🚀 Puesta en marcha
+> [!WARNING]
+> **Uso exclusivamente autorizado.** 0ctopus es una herramienta de seguridad ofensiva de uso
+> defensivo. Usala **solo** sobre sistemas propios o con **permiso por escrito**. El mal uso es
+> responsabilidad de quien la opera. Ver [LICENSE](LICENSE) · [EULA.md](EULA.md) · [marco/AUTORIZACION.md](marco/AUTORIZACION.md).
 
-### 1. Traé el proyecto (único paso por consola, una sola vez)
+> [!TIP]
+> **¿Primera vez?** Empezá por la **[Guía de inicio rápido para principiantes](docs/INICIO-RAPIDO.md)**:
+> te lleva de cero (instalar Python, traer el proyecto) hasta tu primera auditoría, paso a paso.
+
+---
+
+## 🧠 ¿Cómo funciona?
+
+Vos hablás; Claude ejecuta. El **orquestador** te guía con preguntas, arma el equipo correcto y
+los agentes corren las herramientas por detrás. Todo con lenguaje natural.
+
+```mermaid
+flowchart LR
+    U["👤 Vos<br/>(un prompt)"] --> O["🧠 Orquestador<br/>te pregunta y confirma permiso"]
+    O --> R["🛰️ Líder de Recon"]
+    O --> W["🌐 Líder Web"]
+    O --> N["🖧 Líder de Red/LAN"]
+    O --> I["☁️ Líder de Infra"]
+    R --> S["👥 Especialistas<br/>(118 agentes)"]
+    W --> S
+    N --> S
+    I --> S
+    S --> T["🧰 295 herramientas<br/>(nmap, nuclei, sqlmap…)"]
+    T --> P["📊 Reporte de marca<br/>output/index.html"]
+    style O fill:#212349,stroke:#3CB7EA,color:#fff
+    style P fill:#0a0c18,stroke:#7dffb0,color:#7dffb0
+    style U fill:#0a0c18,stroke:#3CB7EA,color:#fff
+```
+
+---
+
+## ✨ Características
+
+| | |
+|---|---|
+| 🗣️ **100% por prompts** | Le escribís a Claude como a una persona. Hasta la instalación se la pedís. |
+| 🤝 **Agentes que colaboran** | Para una web, todo el escuadrón web trabaja junto (fingerprint, TLS, OWASP, CMS…). |
+| 🧰 **Arsenal estilo Kali** | 295 herramientas (propias + externas) que se instalan y actualizan solas. |
+| 🌐 **OWASP Top 10 + 50 vulns** | Inyección, XSS, IDOR, SSRF, CSRF, deserialización, JWT, GraphQL, takeover… |
+| 🛒 **CMS y plataformas** | WordPress, Joomla, Drupal, Magento, PrestaShop, Shopify, Salesforce. |
+| 🖥️ **Servidores y red local** | Puertos, servicios, versiones, CVE y descubrimiento de LAN. |
+| 📊 **Reportes profesionales** | HTML con la estética de Underc0de, hallazgos por severidad y recomendaciones. |
+| 🔒 **Autorización primero** | Un agente centinela valida el permiso antes de tocar nada. |
+| 🧾 **Trazabilidad** | Cada auditoría queda registrada en `auditorias/<nombre>/`. |
+
+---
+
+## 🚀 Instalación
+
+**1. Traé el proyecto** (único paso por consola, una sola vez):
 
 ```bash
 git clone https://github.com/underc0delabs/0ctopus.git
 cd 0ctopus
 ```
 
-> ¿No tenés Python o Git? Seguí la **[Guía de inicio rápido para principiantes](docs/INICIO-RAPIDO.md)**.
+> ¿No tenés Python o Git? → [Guía para principiantes](docs/INICIO-RAPIDO.md).
 
-### 2. Abrí el proyecto en Claude Code y pedile que instale
+**2. Abrí el proyecto en Claude Code y pedile que instale** (de acá en más, todo por prompts):
 
-A partir de acá, **todo por prompts**. Para instalar y actualizar las herramientas, pedíselo a Claude:
+> 💬 *«Instalá 0ctopus y todas las herramientas de seguridad.»*
 
-```
-Instalá 0ctopus y todas las herramientas de seguridad.
-```
-```
-¿Qué herramientas tengo instaladas? ¿Falta alguna?
-```
-
-Claude ejecuta el instalador y el actualizador por vos (el agente `agente-entorno` se encarga).
+Claude ejecuta el instalador y el actualizador por vos (el `agente-entorno` se encarga).
 
 ---
 
 ## 💬 Uso con Claude (100% por prompts)
 
-Le pedís lo que querés auditar, en lenguaje natural. El orquestador se encarga del resto —
-**no escribís comandos**.
+Le pedís lo que querés auditar, en palabras. El orquestador te guía — **no escribís comandos**.
 
-**Ejemplos de prompts:**
-
-```
-Auditá la seguridad de underc0de.org (tengo autorización).
-```
-```
-Quiero revisar una web montada en WordPress: https://cliente.com
-```
-```
-Escaneá este servidor: puertos, servicios, versiones y CVE. IP 203.0.113.10 (autorizado).
-```
-```
-Revisá la seguridad de mi red local.
-```
-```
-Analizá las dependencias y busca secretos en este repositorio.
+```text
+🔹 Auditá la seguridad de mi web https://miempresa.com (tengo autorización).
+🔹 Revisá mi tienda hecha en WordPress / Shopify / PrestaShop.
+🔹 Escaneá este servidor: puertos, servicios, versiones y CVE. IP 203.0.113.10 (es mío).
+🔹 Chequeá la seguridad de mi red local.
+🔹 Analizá dependencias y buscá secretos en este repositorio.
+🔹 Instalá / actualizá todas las herramientas de seguridad.
 ```
 
-El orquestador va a:
-1. **Preguntarte** qué tipo de proyecto es (web, servidor, red local, nube, código, WiFi…),
-   el objetivo y si está autorizado.
-2. **Derivarte** al equipo correcto (líderes de recon / red / web / infraestructura).
-3. Coordinar a los especialistas (que **colaboran** entre sí) y **consolidar** un reporte completo.
-4. Dejarte todo en `output/index.html` (dashboard) y en `auditorias/<nombre>/`.
-
-> El equipo web, por ejemplo, cubre el **OWASP Top 10 + 50 vulnerabilidades web conocidas** y los
-> CMS/plataformas más usados (WordPress, Joomla, Drupal, Magento, PrestaShop, Shopify, Salesforce).
-
-### Preparar una auditoría trazable (opcional pero recomendado)
-
-También por prompt:
-
-```
-Empecemos una auditoría para el cliente X. Creá la carpeta y ayudame a definir el alcance.
-```
-
-Claude crea `auditorias/<nombre>/` y te ayuda a completar el `ALCANCE.md`. Así queda **registro versionado**
-de alcance, hallazgos y reporte.
+El orquestador: **pregunta** el tipo de objetivo y el permiso → **deriva** al equipo correcto →
+los agentes **colaboran** → **consolida** el informe en `output/index.html`.
 
 ---
 
-## 🧰 El arsenal (295 herramientas, estilo Kali)
+## 🤖 118 agentes que trabajan en equipo
 
-0ctopus distingue dos capas:
-
-1. **Herramientas propias** (`tools/<categoría>/*.py`): Python, por tipo de testing.
-2. **Herramientas externas** (nmap, nuclei, sqlmap, metasploit, hashcat, aircrack-ng, bettercap,
-   impacket, radare2, volatility3, frida…): **no se bundlean** en el repo (envejecerían). Se
-   **invocan** del sistema y las mantiene al día el **actualizador**.
-
-Las gestionás **por prompt** (Claude ejecuta el actualizador por vos):
-
-```
-Actualizá todas las herramientas de seguridad.
-Instalá solo nmap y nuclei.
-¿Qué herramientas web tengo disponibles?
+```mermaid
+pie showData title Agentes por dominio
+    "Web & aplicaciones" : 71
+    "Nube / Config / Deps" : 14
+    "Red & LAN" : 12
+    "Coordinación & equipo" : 9
+    "Recon & OSINT" : 7
+    "Criptografía" : 3
+    "Wireless" : 2
 ```
 
-Cubre: recon/OSINT, redes y **red local (LAN)**, web/OWASP, passwords/cracking, wireless,
-sniffing/MITM, explotación, post-explotación/Active Directory, reversing, forense/DFIR, mobile,
-fuzzing, hardware/RF/IoT, nube/contenedores y análisis de código. Manifiesto en
-[`tools/mantenimiento/herramientas.py`](tools/mantenimiento/herramientas.py).
+Un **orquestador** reparte el trabajo entre **líderes de equipo** (recon, red, web, infra), y cada
+líder coordina a sus especialistas. Catálogo completo en
+[`.claude/agents/README.md`](.claude/agents/README.md).
+
+---
+
+## 🧰 295 herramientas de seguridad
+
+Dos capas: **propias** (en Python) y **externas** estilo Kali — **no se bundlean** (envejecerían):
+se invocan del sistema y se mantienen al día solas.
+
+```mermaid
+pie showData title Herramientas por área
+    "Web / OWASP" : 53
+    "Recon / OSINT" : 51
+    "Red / LAN / Sniffing" : 37
+    "Acceso / Credenciales" : 43
+    "Nube / Código" : 35
+    "Especializado (forense, RF, reversing…)" : 76
+```
+
+Incluye nmap, nuclei, sqlmap, metasploit, aircrack-ng, bettercap, impacket, radare2, volatility3,
+frida, trivy, semgrep, trufflehog y muchas más. Manifiesto:
+[`tools/mantenimiento/herramientas.py`](tools/mantenimiento/herramientas.py) ·
+guía: [`marco/HERRAMIENTAS.md`](marco/HERRAMIENTAS.md).
+
+> 💬 *«¿Qué herramientas web tengo?»* · *«Instalá las que falten.»* — Claude las gestiona por vos.
 
 ---
 
 ## 📊 Reportes con la marca de Underc0de
 
-Cada escaneo genera un **reporte HTML** con el estilo "acid lab" de Underc0de en `output/`:
+Cada auditoría genera un informe HTML con la estética "acid lab" de Underc0de: panel con métricas,
+hallazgos priorizados por severidad y recomendaciones.
 
 ```
 output/
-├── index.html       ← Dashboard general (abrir en el navegador)
-├── reports.json     ← Manifiesto de reportes
-└── reports/         ← Un HTML por reporte
+├── index.html      ← 📊 Dashboard (abrilo en el navegador)
+├── reports.json    ← manifiesto de reportes
+└── reports/        ← un HTML por reporte
 ```
 
-El reporte **consolidado** de la auditoría (resumen ejecutivo + hallazgos priorizados por severidad)
-lo arma el `agente-reporte`. Abrí **`output/index.html`** para navegar todo.
+| Severidad | Color |
+|-----------|-------|
+| 🔴 Alta / Crítica | rojo |
+| 🟡 Media | amarillo |
+| 🟢 Baja | verde |
+| 🔵 Informativa | celeste |
 
----
-
-## 🔭 Uso avanzado: CLI (el motor, opcional)
-
-> No lo necesitás: **es exactamente lo que Claude ejecuta por detrás** cuando le hablás. Se
-> documenta para quien quiera correr algo puntual a mano.
-
-```bash
-python 0ctopus.py                      # menú interactivo
-python 0ctopus.py start                # guía de inicio
-python 0ctopus.py scan-ports --host ejemplo.org
-python 0ctopus.py dns-recon ejemplo.org
-```
-
-| Comando | Qué hace |
-|---------|----------|
-| `start` | Guía de inicio paso a paso |
-| `herramientas` / `actualizar` | Estado y actualización del arsenal |
-| `scan-ports` · `arp-scan` · `lan-discovery` · `service-banner` · `sniff-packets` | Red / LAN |
-| `dns-recon` · `enum-subdomains` · `whois` · `geoip` · `wayback-urls` | Reconocimiento |
-| `vuln-check` · `header-analyzer` · `dirb` · `find-admin` | Web |
-| `cors-check` · `csp-cookies` · `open-redirect` · `clickjacking` · `subdomain-takeover` | Web |
-| `hash-identify` | Cripto |
-| `wifi-scan` · `wifi-handshake` · `wifi-crack` | Wireless |
-| `report-build` · `rebuild-index` | Reportes |
-
-Lista completa en [`docs/tools.md`](docs/tools.md). Objetivo por defecto en `config.py`.
+Toda la auditoría queda trazable en `auditorias/<nombre>/` (alcance, hallazgos, reporte).
 
 ---
 
@@ -174,51 +189,45 @@ Lista completa en [`docs/tools.md`](docs/tools.md). Objetivo por defecto en `con
 
 ```
 0ctopus/
-├─ 0ctopus.py          Motor/CLI (lo ejecutan los agentes)
-├─ config.py           Objetivo por defecto
-├─ tools/              Herramientas propias (reconocimiento/redes/web/wireless/cripto) + mantenimiento
+├─ 0ctopus.py          🔧 Motor/CLI (lo ejecutan los agentes)
+├─ tools/              🧰 Herramientas propias (por tipo de testing) + mantenimiento
 ├─ .claude/
-│  ├─ agents/          Orquestador + líderes + 118 agentes
-│  └─ skills/          14 habilidades por dominio
-├─ marco/              Documentación del framework (arquitectura, flujo, autorización, equipo…)
-├─ auditorias/         Trazabilidad por auditoría
-├─ scripts/            Instaladores
-├─ output/             Reportes HTML + dashboard (ignorado por git)
-└─ docs/               Documentación de usuario (web, PDF, markdown)
+│  ├─ agents/          🤖 Orquestador + líderes + 118 agentes
+│  └─ skills/          📚 14 habilidades por dominio
+├─ marco/              🏛️ Documentación del framework
+├─ auditorias/         🧾 Trazabilidad por auditoría
+├─ docs/               🌐 Sitio de documentación (GitHub Pages)
+├─ scripts/            ⚙️ Instaladores
+└─ output/             📊 Informes HTML + dashboard (ignorado por git)
 ```
 
 ---
 
 ## 📚 Documentación
 
-- **Framework** (para entender y extender la capa de agentes): [`marco/`](marco/) — empezá por
-  [`marco/README.md`](marco/README.md).
-- **Usuario** (CLI, reportes, FAQ): [`docs/`](docs/) — portal web en [`docs/index.html`](docs/index.html).
-- **Guía para Claude**: [`CLAUDE.md`](CLAUDE.md).
-- **Cómo extender**: [`CONTRIBUTING.md`](CONTRIBUTING.md),
-  [`marco/AGREGAR-AGENTES.md`](marco/AGREGAR-AGENTES.md),
-  [`marco/AGREGAR-HABILIDADES.md`](marco/AGREGAR-HABILIDADES.md).
+| Recurso | Para qué |
+|---------|----------|
+| 🌐 [Sitio web](https://underc0delabs.github.io/0ctopus/) | Documentación completa, con gráficos |
+| 🚀 [Inicio rápido](docs/INICIO-RAPIDO.md) | Guía para principiantes, paso a paso |
+| 🏛️ [marco/](marco/README.md) | Arquitectura, flujo, autorización, protocolo, trabajo en equipo |
+| 🤖 [Catálogo de agentes](.claude/agents/README.md) | Los 118 agentes por dominio |
+| 🧰 [Herramientas](marco/HERRAMIENTAS.md) | Arsenal propio + externo |
+| 📄 [CLAUDE.md](CLAUDE.md) | Guía para Claude |
+| 🤝 [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo extender el framework |
 
 ---
-
-## ⚠️ Autorización y uso responsable
-
-0ctopus es una herramienta de seguridad **ofensiva usada con fines defensivos**. Usala **solo sobre
-objetivos autorizados** (infraestructura propia o con permiso explícito por escrito). Las técnicas
-intrusivas requieren permiso expreso. Ver [`marco/AUTORIZACION.md`](marco/AUTORIZACION.md) y
-[`CLAUDE.md`](CLAUDE.md).
-
----
-
-## 🤝 Contribuir
-
-Ver [`CONTRIBUTING.md`](CONTRIBUTING.md). En resumen: fork → rama → cambios probados → PR.
 
 ## 📄 Licencia
 
 **Licencia comercial / propietaria** — uso bajo **suscripción**. No es software libre.
-Ver [LICENSE](LICENSE) y [EULA.md](EULA.md). Consultas: underc0de.org
+Ver [LICENSE](LICENSE) y [EULA.md](EULA.md). Consultas de licenciamiento: [underc0de.org](https://underc0de.org).
 
 ---
 
-> Desarrollado por **Underc0de** — *La casa de los informáticos*.
+<div align="center">
+
+**Desarrollado por [Underc0de](https://underc0de.org)** — *La casa de los informáticos* 🐙
+
+<sub>Usar solo sobre objetivos autorizados · <code>end of transmission</code></sub>
+
+</div>
