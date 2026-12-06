@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.png" alt="0ctopus — Underc0de" width="820">
+<img src="docs/assets/0ctopus-logo.png" alt="Logo de Underc0de" width="150">
 
 # 0ctopus
 
